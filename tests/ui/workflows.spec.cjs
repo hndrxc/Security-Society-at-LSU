@@ -1,19 +1,44 @@
 const { test, expect } = require("@playwright/test");
 const fixture = "http://127.0.0.1:54329";
 const competition = "/ctf/00000000-0000-4000-8000-000000000001";
+function sessionCookie(session) {
+  return {
+    name: "sb-127-auth-token",
+    value:
+      "base64-" + Buffer.from(JSON.stringify(session)).toString("base64url"),
+    domain: "localhost",
+    path: "/",
+  };
+}
+
+function expiredSession(refreshToken) {
+  const now = Math.floor(Date.now() / 1000);
+  const encode = (v) => Buffer.from(JSON.stringify(v)).toString("base64url");
+  const id = refreshToken.startsWith("fixture-")
+    ? refreshToken.slice(8)
+    : "member";
+  return {
+    access_token: `${encode({ alg: "HS256", typ: "JWT" })}.${encode({ sub: id, exp: now - 60, role: "authenticated" })}.fixture`,
+    refresh_token: refreshToken,
+    token_type: "bearer",
+    expires_in: 3600,
+    expires_at: now - 60,
+    user: {
+      id,
+      aud: "authenticated",
+      role: "authenticated",
+      email: `${id}@ssl.test`,
+      app_metadata: { provider: "email", providers: ["email"] },
+      user_metadata: {},
+    },
+  };
+}
+
 async function login(context, request, role = "member") {
   const session = await (
     await request.get(`${fixture}/__session?role=${role}`)
   ).json();
-  await context.addCookies([
-    {
-      name: "sb-127-auth-token",
-      value:
-        "base64-" + Buffer.from(JSON.stringify(session)).toString("base64url"),
-      domain: "localhost",
-      path: "/",
-    },
-  ]);
+  await context.addCookies([sessionCookie(session)]);
 }
 test.beforeEach(async ({ request, context }, info) => {
   await request.post(`${fixture}/__reset`, { data: {} });
@@ -600,4 +625,83 @@ test("shared deletion controls cancel and delete challenges and competitions", a
   await page.getByRole("button", { name: "Yes, Delete", exact: true }).click();
   await expect(page).toHaveURL("/admin/ctf/competitions");
   await expect(page.getByText("No competitions yet.")).toBeVisible();
+});
+
+test("expired session is refreshed by the proxy and stays signed in", async ({
+  page,
+  context,
+}) => {
+  const stale = expiredSession("fixture-member");
+  await context.addCookies([sessionCookie(stale)]);
+  await page.goto("/account");
+  await expect(page).toHaveURL("/account");
+  await expect(page.getByLabel("Full Name")).toHaveValue("SSL Tester");
+  const auth = (await context.cookies("http://localhost:3100")).find(
+    (c) => c.name === "sb-127-auth-token",
+  );
+  expect(auth).toBeTruthy();
+  const refreshed = JSON.parse(
+    Buffer.from(auth.value.replace(/^base64-/, ""), "base64url").toString(),
+  );
+  expect(refreshed.expires_at).toBeGreaterThan(Math.floor(Date.now() / 1000));
+  expect(refreshed.access_token).not.toBe(stale.access_token);
+});
+
+test("revoked refresh token clears the session without a console error", async ({
+  page,
+  context,
+}) => {
+  const errors = [];
+  page.on("console", (msg) => {
+    if (msg.type() === "error") errors.push(msg.text());
+  });
+  page.on("pageerror", (err) => errors.push(err.message));
+
+  // When a page redirects, Next.js re-emits the proxy's cookie deletion
+  // without Max-Age, leaving an empty-value cookie; "gone" means no token.
+  const authTokenPresent = async () =>
+    (await context.cookies("http://localhost:3100")).some(
+      (c) => c.name === "sb-127-auth-token" && c.value !== "",
+    );
+
+  const stale = expiredSession("revoked-member");
+  await context.addCookies([sessionCookie(stale)]);
+  await page.goto("/account");
+  await expect(page).toHaveURL("/login");
+  await expect.poll(authTokenPresent).toBe(false);
+
+  // Browser client path: it finds the stale cookie and refreshes on its own.
+  await context.addCookies([sessionCookie(stale)]);
+  const browserRefresh = page.waitForRequest((req) =>
+    req.url().includes("/auth/v1/token?grant_type=refresh_token"),
+  );
+  await page.evaluate(() =>
+    document.dispatchEvent(new Event("visibilitychange", { bubbles: true })),
+  );
+  await browserRefresh;
+  await expect.poll(authTokenPresent).toBe(false);
+
+  expect(errors.filter((e) => /refresh token/i.test(e))).toEqual([]);
+});
+
+test("sign out clears this device when the auth server cannot revoke the session", async ({
+  page,
+  request,
+  context,
+}) => {
+  await request.post(`${fixture}/__reset`, {
+    data: { scenario: "logout-error" },
+  });
+  await login(context, request);
+  await page.goto("/account");
+  await expect(page).toHaveURL("/account");
+  await page.getByRole("button", { name: "Sign out" }).click();
+  await expect(page).toHaveURL("/login");
+  await expect.poll(async () =>
+    (await context.cookies("http://localhost:3100")).some(
+      (c) => c.name === "sb-127-auth-token",
+    ),
+  ).toBe(false);
+  await page.goto("/account");
+  await expect(page).toHaveURL("/login");
 });

@@ -167,6 +167,21 @@ http
     const id = identity(req);
     if (url.pathname.startsWith("/auth/v1/")) {
       if (url.pathname.endsWith("/token") || url.pathname.endsWith("/signup")) {
+        if (
+          url.pathname.endsWith("/token") &&
+          url.searchParams.get("grant_type") === "refresh_token"
+        ) {
+          const fresh = /^fixture-(.+)$/.exec(body.refresh_token);
+          if (fresh) return send(session(fresh[1]));
+          return send(
+            {
+              code: 400,
+              error_code: "refresh_token_not_found",
+              msg: "Invalid Refresh Token: Refresh Token Not Found",
+            },
+            400,
+          );
+        }
         if (body.password === "wrong-password")
           return send(
             { msg: "Invalid login credentials", code: "invalid_credentials" },
@@ -184,6 +199,15 @@ http
       }
       if (url.pathname.endsWith("/user"))
         return id ? send(user(id)) : send({ msg: "No session" }, 401);
+      if (url.pathname.endsWith("/logout") && scenario === "logout-error")
+        return send(
+          {
+            code: 500,
+            error_code: "unexpected_failure",
+            msg: "Logout unavailable",
+          },
+          500,
+        );
       return send({});
     }
     if (url.pathname.startsWith("/storage"))

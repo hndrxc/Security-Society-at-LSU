@@ -14,7 +14,7 @@ export async function updateSession(request) {
         getAll() {
           return request.cookies.getAll()
         },
-        setAll(cookiesToSet) {
+        setAll(cookiesToSet, headers) {
           cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value))
           supabaseResponse = NextResponse.next({
             request,
@@ -22,13 +22,18 @@ export async function updateSession(request) {
           cookiesToSet.forEach(({ name, value, options }) =>
             supabaseResponse.cookies.set(name, value, options)
           )
+          // Responses that carry session cookies must not be cached by a CDN.
+          Object.entries(headers).forEach(([key, value]) =>
+            supabaseResponse.headers.set(key, value)
+          )
         },
       },
     }
   )
 
-  // refreshing the auth token
-  await supabase.auth.getUser()
+  // Refresh an expired session before rendering. A rejected refresh token
+  // clears the session cookies through setAll.
+  await supabase.auth.getClaims()
 
   return supabaseResponse
 }

@@ -1,11 +1,14 @@
+import { dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+
 const supabaseOrigin = process.env.NEXT_PUBLIC_SUPABASE_URL
   ? new URL(process.env.NEXT_PUBLIC_SUPABASE_URL).origin
   : "https://*.supabase.co";
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactCompiler: true,
-  experimental: {
-    viewTransition: process.env.NEXT_PUBLIC_UI_TRANSITIONS === "1",
+  turbopack: {
+    root: dirname(fileURLToPath(import.meta.url)),
   },
   async headers() {
     return [

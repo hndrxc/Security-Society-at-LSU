@@ -11,7 +11,9 @@ export async function POST(req) {
   } = await supabase.auth.getUser()
 
   if (user) {
-    await supabase.auth.signOut()
+    const { error } = await supabase.auth.signOut()
+    // A failed global sign out keeps the session, so always sign out this device.
+    if (error) await supabase.auth.signOut({ scope: 'local' })
   }
 
   revalidatePath('/', 'layout')

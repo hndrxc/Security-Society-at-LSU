@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server'
-import { updateSession } from './utils/supabase/middleware'
+import { updateSession } from '../utils/supabase/middleware'
+
+// This entry point lives beside app/ so Next.js includes it in production builds.
 
 // IMPORTANT: This in-memory rate limiter is only suitable for development
 // or single-instance deployments. For production with multiple instances
@@ -50,7 +52,7 @@ function isRateLimited(key, maxRequests) {
   return record.count > maxRequests
 }
 
-export async function middleware(request) {
+export async function proxy(request) {
   // Improved IP detection for rate limiting
   // Try multiple header sources for proxied requests
   const ip = (
