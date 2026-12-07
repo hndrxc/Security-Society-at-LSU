@@ -24,15 +24,6 @@ const officers = [
     link: "https://www.linkedin.com/in/adam-zumwalt",
   },
   {
-    name: "Bennett Marceaux",
-    role: "Invincible Under the Sun (Senior Advisor)",
-    team: "Officer",
-    photoPath: "bennett.jpg",
-    description:
-      "Responsible for communication between LSU, board, and members. This includes maintenance of newsletter and calendar. True president.",
-    link: "https://www.linkedin.com/in/bmarceaux",
-  },
-  {
     name: "Carter Hendricks",
     role: "Digital Infrastructure Lead and The Grand Regent of Destruction and Order",
     team: "Officer",
@@ -102,6 +93,15 @@ const officers = [
     description:
       "Ambassador for the club, responsible for representing the club at events and promoting the club to potential members.",
     link: "https://www.linkedin.com/in/brianna-mccleary-a0b0a72b1",
+  },
+  {
+    name: "Bennett Marceaux",
+    role: "Invincible Under the Sun (Senior Advisor)",
+    team: "Officer",
+    photoPath: "bennett.jpg",
+    description:
+      "We go gym preworkout zyzz creatine monohydrate ",
+    link: "https://www.linkedin.com/in/bmarceaux",
   },
   // {
   //   name: "Ronald Gibson, III",
