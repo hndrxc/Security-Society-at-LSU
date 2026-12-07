@@ -1,7 +1,7 @@
 import TransitionRegion from "@/components/ui/TransitionRegion";
 import Navbar from "@/components/Navbar";
 import PageBackground from "./PageBackground";
-import { Wordmark } from "@/components/brand/Logo";
+import SiteFooter from "./SiteFooter";
 
 export default function PageShell({
   children,
@@ -13,12 +13,7 @@ export default function PageShell({
 }) {
   return (
     <PageBackground>
-      <Navbar
-        user={user}
-        profile={profile}
-        currentPath={currentPath}
-        maxWidth={wide ? "6xl" : "5xl"}
-      />
+      <Navbar user={user} profile={profile} currentPath={currentPath} />
       <TransitionRegion name="page-content">
         <main
           id="main-content"
@@ -27,10 +22,7 @@ export default function PageShell({
           {children}
         </main>
       </TransitionRegion>
-      <footer className="lab-footer">
-        <Wordmark className="lab-footer-mark" />
-        <span className="font-terminal">Learn. Build. Defend.</span>
-      </footer>
+      <SiteFooter />
     </PageBackground>
   );
 }

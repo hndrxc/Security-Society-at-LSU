@@ -1,7 +1,7 @@
 import PageShell from "@/components/layout/PageShell";
 import { ActionLink, Badge, Panel } from "@/components/ui/primitives";
 import Reveal from "@/components/ui/Reveal";
-import { Wordmark } from "@/components/brand/Logo";
+import TerminalTabs from "@/components/home/TerminalTabs";
 import { createClient } from "../../utils/supabase/server";
 import { getAuthData } from "../../utils/auth/getAuthData";
 import { getLiveCtfEvent } from "../../utils/events/ctf";
@@ -15,6 +15,8 @@ export const revalidate = 60;
 
 const discordServerId = process.env.NEXT_PUBLIC_DISCORD_SERVER_ID;
 const discordInvite = process.env.NEXT_PUBLIC_DISCORD_INVITE;
+
+const TRACKS = ["Web", "Crypto", "Pwn", "Forensics", "OSINT", "Reversing"];
 
 export default async function Home() {
   const supabase = await createClient();
@@ -42,23 +44,55 @@ export default async function Home() {
       : "/ctf";
 
   const displayName = profile?.username || "hacker";
+  const terminalTabs = [
+    ...(discordInvite
+      ? [
+          {
+            id: "join",
+            label: "Join",
+            note: "Discord",
+            command: `open ${discordInvite.replace(/^https?:\/\//, "")}`,
+            copy: discordInvite,
+          },
+        ]
+      : []),
+    {
+      id: "meet",
+      label: "Meet",
+      note: "Fridays · 6:00–7:30 PM",
+      command: "cd PFT-1225 && ./meeting --friday 18:00",
+      copy: "PFT 1225, Fridays 6:00–7:30 PM",
+    },
+    {
+      id: "hack",
+      label: "Hack",
+      note: "Live CTFs",
+      command: "open cyberclublsu.com/ctf",
+      copy: "https://cyberclublsu.com/ctf",
+    },
+  ];
 
   return (
     <PageShell user={user} profile={profile} currentPath="/">
       <section className="lab-hero">
         <Reveal className="lab-hero-copy">
+          <p className="lab-eyebrow lab-eyebrow--workshop">
+            LSU&apos;s cybersecurity club since 2017
+          </p>
           <h1>
             Stay curious.
             <br />
-            <em>Stay secure.</em>
+            <em>Stay secure</em>.
           </h1>
+          <p className="lab-hero-sub">
+            We run hands-on workshops, compete in CTFs, and connect students
+            with industry professionals.{" "}
+            <strong>Every skill level, every major.</strong>
+          </p>
           <p className="lab-greeting">
             Hello {displayName}! <span aria-hidden="true">~/welcome.sh</span>
           </p>
-          <p>
-            LSU&apos;s cybersecurity club since 2017. We run hands-on workshops,
-            compete in CTFs, and connect students with industry professionals.
-          </p>
+          <TerminalTabs tabs={terminalTabs} />
           <div className="lab-actions">
             {discordInvite ? (
               <>
@@ -77,42 +111,34 @@ export default async function Home() {
               <ActionLink href="/ctf">View CTFs</ActionLink>
             )}
           </div>
-        </Reveal>
-        <Reveal delay={0.15}>
-          <div className="lab-instrument" aria-hidden="true">
-            <div className="lab-instrument-grid" />
-            <div className="lab-instrument-top">
-              <span>SSL / SECURITY LAB</span>
-              <span>LEARN · BUILD · DEFEND</span>
-            </div>
-            <div className="lab-instrument-mark">
-              <Wordmark className="lab-wordmark" title="" />
-            </div>
-            <div className="lab-instrument-bottom">
-              <span>BATON ROUGE, LA</span>
-              <span>30.41° N / 91.18° W</span>
-            </div>
+          <div className="lab-tracks">
+            <span className="lab-eyebrow">We practice</span>
+            <ul>
+              {TRACKS.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </ul>
           </div>
         </Reveal>
       </section>
-      <div className="lab-meeting-strip">
+      <dl className="lab-meeting-strip">
         <div>
-          <span className="lab-eyebrow lab-eyebrow--meeting">Weekly meetings</span>
-          <p>Fridays / 6:00–7:30 PM</p>
+          <dt className="lab-eyebrow lab-eyebrow--meeting">Weekly meetings</dt>
+          <dd>Fridays / 6:00–7:30 PM</dd>
         </div>
         <div>
-          <span className="lab-eyebrow">Find us</span>
-          <p>PFT 1225</p>
+          <dt className="lab-eyebrow">Find us</dt>
+          <dd>PFT 1225</dd>
         </div>
         <div>
-          <span className="lab-eyebrow">Get in touch</span>
-          <p>
+          <dt className="lab-eyebrow">Get in touch</dt>
+          <dd>
             <a href="mailto:securitysocietylsu@protonmail.com">
               securitysocietylsu@protonmail.com
             </a>
-          </p>
+          </dd>
         </div>
-      </div>
+      </dl>
       {featuredEvent && (
         <Panel
           as="aside"
