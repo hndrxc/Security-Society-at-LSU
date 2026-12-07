@@ -435,6 +435,40 @@ test("upcoming featured event links to all events", async ({
   ).toHaveCount(0);
 });
 
+test("autofill key events without a key don't throw", async ({ page }) => {
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.goto("/login");
+  await page.waitForLoadState("networkidle");
+  // Chrome autofill dispatches keydown/keyup that carry no key.
+  await page.evaluate(() => {
+    for (const type of ["keydown", "keyup"]) {
+      window.dispatchEvent(new Event(type));
+      document.body.dispatchEvent(new Event(type, { bubbles: true }));
+    }
+  });
+  await page.keyboard.press("Tab");
+  expect(errors).toEqual([]);
+});
+
+test("past events stay collapsed and exclude hidden events", async ({
+  page,
+  request,
+}) => {
+  await request.post(`${fixture}/__reset`, {
+    data: { scenario: "past-events" },
+  });
+  await page.goto("/events");
+  const timeline = page.locator(".lab-timeline");
+  await expect(timeline).toContainText("Inside the attack");
+  await expect(timeline).not.toContainText("Intro to Wireshark");
+  const past = page.locator("details.lab-past");
+  await expect(past.getByText("Intro to Wireshark")).toBeHidden();
+  await past.getByText("See past events").click();
+  await expect(past.getByText("Intro to Wireshark")).toBeVisible();
+  await expect(page.getByText("Officer planning session")).toHaveCount(0);
+});
+
 test("public pages fit desktop 1280×800 and mobile 375×812", async ({
   page,
   context,

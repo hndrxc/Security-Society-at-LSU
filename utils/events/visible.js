@@ -25,7 +25,19 @@ function createVisibleEventsQuery(supabase, now, columns) {
     .order("starts_at", { ascending: true });
 }
 
-export async function getVisibleEvents(supabase, now) {
+function createPastEventsQuery(supabase, now, columns, limit) {
+  // Only events that have already started can be past; the end-time check
+  // happens below so an event still running stays in the upcoming list.
+  return supabase
+    .from("events")
+    .select(columns)
+    .eq("is_visible", true)
+    .lt("starts_at", now)
+    .order("starts_at", { ascending: false })
+    .limit(limit);
+}
+
+async function selectWithOptionalColumns(runQuery) {
   const availableOptionalColumns = new Set(EVENT_OPTIONAL_COLUMNS);
   let result;
 
@@ -39,7 +51,7 @@ export async function getVisibleEvents(supabase, now) {
     const columns = [...EVENT_BASE_COLUMNS, ...availableOptionalColumns].join(
       ",",
     );
-    result = await createVisibleEventsQuery(supabase, now, columns);
+    result = await runQuery(columns);
 
     const missingColumn = EVENT_OPTIONAL_COLUMNS.find(
       (column) =>
@@ -52,4 +64,26 @@ export async function getVisibleEvents(supabase, now) {
   }
 
   return result;
+}
+
+export function getVisibleEvents(supabase, now) {
+  return selectWithOptionalColumns((columns) =>
+    createVisibleEventsQuery(supabase, now, columns),
+  );
+}
+
+// Visible events that have ended (or, with no end time, have started),
+// newest first. Hidden events never appear here.
+export async function getPastVisibleEvents(supabase, now, limit = 24) {
+  const result = await selectWithOptionalColumns((columns) =>
+    createPastEventsQuery(supabase, now, columns, limit),
+  );
+  if (result.error || !result.data) return result;
+  const nowMs = Date.parse(now);
+  return {
+    ...result,
+    data: result.data.filter(
+      (event) => Date.parse(event.ends_at ?? event.starts_at) < nowMs,
+    ),
+  };
 }

@@ -9,7 +9,10 @@ import {
 import Reveal from "@/components/ui/Reveal";
 import { createClient } from "../../../utils/supabase/server";
 import { getAuthData } from "../../../utils/auth/getAuthData";
-import { getVisibleEvents } from "../../../utils/events/visible";
+import {
+  getPastVisibleEvents,
+  getVisibleEvents,
+} from "../../../utils/events/visible";
 import {
   DEFAULT_TIME_ZONE,
   formatDateTime,
@@ -28,22 +31,33 @@ export default async function EventsPage() {
   const now = new Date();
   const nowIso = now.toISOString();
 
-  const [auth, eventsResult, competitionsResult] = await Promise.all([
-    getAuthData(),
-    getVisibleEvents(supabase, nowIso),
-    supabase.from("ctf_competitions").select("id,title").eq("is_active", true),
-  ]);
+  const [auth, eventsResult, pastResult, competitionsResult] =
+    await Promise.all([
+      getAuthData(),
+      getVisibleEvents(supabase, nowIso),
+      getPastVisibleEvents(supabase, nowIso),
+      supabase
+        .from("ctf_competitions")
+        .select("id,title")
+        .eq("is_active", true),
+    ]);
 
   const { user, profile } = auth;
   const { data: events, error: eventsError } = eventsResult;
   const { data: competitions } = competitionsResult;
+  const pastEvents = pastResult.error ? [] : (pastResult.data ?? []);
   const competitionsById = new Map(
     (competitions || []).map((competition) => [competition.id, competition]),
   );
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
 
   return (
-    <PageShell user={user} profile={profile} currentPath="/events" className={styles.page}>
+    <PageShell
+      user={user}
+      profile={profile}
+      currentPath="/events"
+      className={styles.page}
+    >
       <PageHeading title="Upcoming Events" />
       {eventsError && <Feedback tone="error">Unable to load events</Feedback>}
       {!events?.length && !eventsError && (
@@ -128,6 +142,48 @@ export default async function EventsPage() {
           </Reveal>
         ))}
       </div>
+      {pastEvents.length > 0 && (
+        <details className="lab-past">
+          <summary>
+            <span>See past events</span>
+            <span className="lab-past-count">{pastEvents.length}</span>
+            <span className="lab-past-chevron" aria-hidden="true" />
+          </summary>
+          <ol className="lab-past-list">
+            {pastEvents.map((event) => {
+              const timeZone = event.timezone || DEFAULT_TIME_ZONE;
+              return (
+                <li key={event.id} className="lab-past-item">
+                  <time dateTime={event.starts_at}>
+                    {new Intl.DateTimeFormat("en-US", {
+                      month: "short",
+                      day: "2-digit",
+                      year: "numeric",
+                      timeZone,
+                    }).format(new Date(event.starts_at))}
+                  </time>
+                  <div>
+                    <h3>{event.title}</h3>
+                    <p className="lab-muted">
+                      {[
+                        event.location,
+                        formatDateTime(event.starts_at, timeZone),
+                      ]
+                        .filter(Boolean)
+                        .join(" · ")}
+                    </p>
+                    {event.description && (
+                      <p className="lab-muted lab-past-desc">
+                        {event.description}
+                      </p>
+                    )}
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        </details>
+      )}
     </PageShell>
   );
 }

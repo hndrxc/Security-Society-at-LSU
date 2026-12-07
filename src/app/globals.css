@@ -2150,3 +2150,104 @@ h2 {
     opacity: 0.4;
   }
 }
+
+/* Past events: a native <details> dropdown under the timeline. */
+.lab-past {
+  margin-top: 48px;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--coral);
+  background: rgb(3 27 39 / 0.85);
+}
+.lab-past summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 16px 24px;
+  cursor: pointer;
+  list-style: none;
+  font: 700 14px/20px var(--font-oxanium), sans-serif;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--white);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 2px;
+}
+.lab-past summary::-webkit-details-marker {
+  display: none;
+}
+.lab-past summary:hover span:first-child {
+  text-decoration: underline;
+}
+.lab-past-count {
+  padding: 0 8px;
+  font: 700 12px/20px var(--font-plex-mono), ui-monospace, monospace;
+  letter-spacing: 0;
+  color: var(--ink);
+  background: var(--coral);
+}
+.lab-past-chevron {
+  width: 10px;
+  height: 10px;
+  margin-left: auto;
+  border-right: 2px solid var(--coral);
+  border-bottom: 2px solid var(--coral);
+  transform: translateY(-3px) rotate(45deg);
+  transition: transform 0.25s var(--ease-out);
+}
+.lab-past[open] .lab-past-chevron {
+  transform: translateY(2px) rotate(225deg);
+}
+.lab-past-list {
+  border-top: 1px solid var(--line);
+}
+.lab-past[open] .lab-past-list {
+  animation: lab-rise 0.4s var(--ease-out) both;
+}
+.lab-past-item {
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr);
+  gap: 24px;
+  padding: 16px 24px;
+  opacity: 0.85;
+  transition:
+    opacity 0.2s,
+    background 0.2s;
+}
+.lab-past-item + .lab-past-item {
+  border-top: 1px solid var(--line);
+}
+.lab-past-item:hover {
+  opacity: 1;
+  background: var(--surface-raised);
+}
+.lab-past-item time {
+  font: 500 14px/24px var(--font-plex-mono), ui-monospace, monospace;
+  color: var(--coral);
+}
+.lab-past-item h3 {
+  font-size: 18px;
+  line-height: 24px;
+  overflow-wrap: anywhere;
+}
+.lab-past-item .lab-muted {
+  font-size: 14px;
+  line-height: 20px;
+  margin-top: 4px;
+}
+.lab-past-desc {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+@media (max-width: 760px) {
+  .lab-past summary,
+  .lab-past-item {
+    padding: 16px;
+  }
+  .lab-past-item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+}
