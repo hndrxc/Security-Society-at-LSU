@@ -12,6 +12,7 @@ const officers = [
     photoPath: "tai.png",
     description:
       "Responsible for role and task delegation as well as overall management of club. Any uncertainty, ask me",
+    link: "https://www.linkedin.com/in/peyton-tran",
   },
   {
     name: "Adam Zumwalt",
@@ -20,6 +21,7 @@ const officers = [
     photoPath: "zed.png",
     description:
       "Responsible for communication between LSU, board, and members. This includes maintenance of newsletter and calendar. True president.",
+    link: "https://www.linkedin.com/in/adam-zumwalt",
   },
   {
     name: "Bennett Marceaux",
@@ -28,6 +30,7 @@ const officers = [
     photoPath: "bennett.jpg",
     description:
       "Responsible for communication between LSU, board, and members. This includes maintenance of newsletter and calendar. True president.",
+    link: "https://www.linkedin.com/in/bmarceaux",
   },
   {
     name: "Carter Hendricks",
@@ -36,6 +39,7 @@ const officers = [
     photoPath: "cartergood.png",
     description:
       "Responsible for maintaining the club's website and ensuring that all information is up to date. Also assists with any technical issues that may arise. ",
+    link: "https://www.linkedin.com/in/carter-dell-hendricks",
   },
   {
     name: "Simeon Orji",
@@ -44,6 +48,7 @@ const officers = [
     photoPath: "CJ.png",
     description:
       "Responsible for assisting other members of the SSL board when they have tasks that require extra hands. I'm open to helping with any and all aspects of the club.",
+    link: "https://www.linkedin.com/in/simeon-or",
   },
   {
     name: "Benito Mendoza",
@@ -51,6 +56,7 @@ const officers = [
     team: "Officer",
     photoPath: "benito.png",
     description: "Responsible for SSL funds and fundraising",
+    link: "https://www.linkedin.com/in/benito-mendoza",
   },
   {
     name: "Taylor Graham",
@@ -59,6 +65,7 @@ const officers = [
     photoPath: "taylor.jpg",
     description:
       "Works heavily with other officers to ensure all the communications being done are benefiting some part of the club. Outside parties can include companies for talks/sponsorships, potential speakers, and more.",
+    link: "https://www.linkedin.com/in/taylor-alex-graham",
   },
   {
     name: "Alyvia Whitney",
@@ -67,6 +74,7 @@ const officers = [
     photoPath: "liv.png",
     description:
       "Responsible for managing the club's social media accounts and creating engaging content.",
+    link: "https://www.linkedin.com/in/alyvia-whitney-72a8a5380",
   },
   {
     name: "Cole Cadarette",
@@ -75,6 +83,7 @@ const officers = [
     photoPath: "cole.jpg",
     description:
       "Ambassador for the club, responsible for representing the club at events and promoting the club to potential members.",
+    link: "https://www.linkedin.com/in/cole-cadarette-195957429",
   },
   {
     name: "Hunter Scarborough",
@@ -83,6 +92,7 @@ const officers = [
     photoPath: "hunter.jpg",
     description:
       "Ambassador for the club, responsible for representing the club at events and promoting the club to potential members.",
+    link: "https://www.linkedin.com/in/hunter-scarborough-0a157b402",
   },
   {
     name: "brianna McCleary",
@@ -91,6 +101,7 @@ const officers = [
     photoPath: "brianna.jpg",
     description:
       "Ambassador for the club, responsible for representing the club at events and promoting the club to potential members.",
+    link: "https://www.linkedin.com/in/brianna-mccleary-a0b0a72b1",
   },
   // {
   //   name: "Ronald Gibson, III",
