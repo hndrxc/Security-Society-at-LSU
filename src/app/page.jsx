@@ -1,6 +1,7 @@
 import PageShell from "@/components/layout/PageShell";
 import { ActionLink, Badge, Panel } from "@/components/ui/primitives";
 import Reveal from "@/components/ui/Reveal";
+import { Wordmark } from "@/components/brand/Logo";
 import { createClient } from "../../utils/supabase/server";
 import { getAuthData } from "../../utils/auth/getAuthData";
 import { getLiveCtfEvent } from "../../utils/events/ctf";
@@ -82,12 +83,10 @@ export default async function Home() {
             <div className="lab-instrument-grid" />
             <div className="lab-instrument-top">
               <span>SSL / SECURITY LAB</span>
+              <span>LEARN · BUILD · DEFEND</span>
             </div>
-            <div className="lab-orbit">
-              <div className="lab-orbit-sweep" />
-              <div className="lab-orbit-label">
-                SSL<small>LEARN · BUILD · DEFEND</small>
-              </div>
+            <div className="lab-instrument-mark">
+              <Wordmark className="lab-wordmark" title="" />
             </div>
             <div className="lab-instrument-bottom">
               <span>BATON ROUGE, LA</span>
@@ -98,7 +97,7 @@ export default async function Home() {
       </section>
       <div className="lab-meeting-strip">
         <div>
-          <span className="lab-eyebrow">Weekly meetings</span>
+          <span className="lab-eyebrow lab-eyebrow--meeting">Weekly meetings</span>
           <p>Fridays / 6:00–7:30 PM</p>
         </div>
         <div>

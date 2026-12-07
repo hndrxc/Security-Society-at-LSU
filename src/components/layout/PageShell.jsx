@@ -1,6 +1,7 @@
 import TransitionRegion from "@/components/ui/TransitionRegion";
 import Navbar from "@/components/Navbar";
 import PageBackground from "./PageBackground";
+import { Wordmark } from "@/components/brand/Logo";
 
 export default function PageShell({
   children,
@@ -27,7 +28,7 @@ export default function PageShell({
         </main>
       </TransitionRegion>
       <footer className="lab-footer">
-        <span>Security Society at LSU</span>
+        <Wordmark className="lab-footer-mark" />
         <span className="font-terminal">Learn. Build. Defend.</span>
       </footer>
     </PageBackground>

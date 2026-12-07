@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Image from "next/image";
+import { Avatar } from "@/components/brand/Logo";
 import MobileNavigation from "./MobileNavigation";
 const NAV_LINKS = [
   { href: "/", label: "Home" },
@@ -25,14 +25,7 @@ export default function Navbar({ user, profile, currentPath = "/" }) {
           className="lab-brand"
           aria-label="Security Society at LSU home"
         >
-          <Image
-            src="/SSL-banner.webp"
-            alt=""
-            width={68}
-            height={34}
-            className="lab-nav-logo"
-            priority
-          />
+          <Avatar className="lab-nav-logo" title="" />
           <div>
             <strong>Security Society at LSU</strong>
             <small>LSU&apos;s Best Cybersecurity Club</small>

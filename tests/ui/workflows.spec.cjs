@@ -323,9 +323,10 @@ test("reduced motion, skip link, and no hydration errors on public pages", async
   await page.keyboard.press("Enter");
   expect(
     await page
-      .locator(".lab-orbit-sweep")
-      .evaluate((el) => getComputedStyle(el).animationName),
-  ).toBe("none");
+      .locator(".lab-button")
+      .first()
+      .evaluate((el) => getComputedStyle(el).transitionDuration),
+  ).toBe("0s");
   for (const path of [
     "/events",
     "/ctf",
