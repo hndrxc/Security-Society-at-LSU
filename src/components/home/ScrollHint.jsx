@@ -19,7 +19,7 @@ export default function ScrollHint({ targetId }) {
       className="lab-scroll-hint"
       data-intro-layer="footer"
       data-hidden={hidden || undefined}
-      aria-label="Scroll to meeting details"
+      aria-label="Scroll down"
       tabIndex={hidden ? -1 : undefined}
       onClick={(e) => {
         const target = document.getElementById(targetId);

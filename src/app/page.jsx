@@ -100,34 +100,12 @@ export default async function Home() {
           </div>
         </div>
       </section>
-      <ScrollHint targetId="meetings" />
-      <dl
-        className="lab-meeting-strip"
-        id="meetings"
-        data-intro-layer="footer"
-        data-intro-step="1"
-      >
-        <div>
-          <dt className="lab-eyebrow lab-eyebrow--meeting">Weekly meetings</dt>
-          <dd>Fridays / 6:00–7:30 PM</dd>
-        </div>
-        <div>
-          <dt className="lab-eyebrow">Find us</dt>
-          <dd>PFT 1225</dd>
-        </div>
-        <div>
-          <dt className="lab-eyebrow">Get in touch</dt>
-          <dd>
-            <a href="mailto:securitysocietylsu@protonmail.com">
-              securitysocietylsu@protonmail.com
-            </a>
-          </dd>
-        </div>
-      </dl>
+      <ScrollHint targetId={featuredEvent ? "featured-event" : "site-footer"} />
       {featuredEvent && (
         <Reveal delay={0.1}>
           <Panel
             as="aside"
+            id="featured-event"
             aria-label="Featured event"
             className={isLive ? "lab-featured lab-live" : "lab-featured"}
           >

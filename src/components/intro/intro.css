@@ -141,7 +141,7 @@ html[data-intro="running"]:not([data-intro-reached~="footer"]) [data-intro-layer
 
 /* Once a run has started on this page view, the page's own entrance
    animations stay off so nothing replays when the intro hands back. */
-html[data-intro-played] :is(.lab-hero-copy > *, .lab-meeting-strip, .lab-header-inner, .lab-rail li, .lab-scroll-hint) {
+html[data-intro-played] :is(.lab-hero-copy > *, .lab-header-inner, .lab-rail li, .lab-scroll-hint) {
   animation: none;
 }
 

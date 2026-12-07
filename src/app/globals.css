@@ -1233,32 +1233,6 @@ h2 {
   text-underline-offset: 4px;
 }
 
-
-/* Meeting strip: bordered cells */
-.lab-meeting-strip {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1.5fr;
-  margin: 32px 0 0;
-  border: 1px solid var(--line);
-  background: rgb(0 18 27 / 0.7);
-}
-.lab-meeting-strip > div {
-  padding: 16px 24px;
-  min-width: 0;
-}
-.lab-meeting-strip > div + div {
-  border-left: 1px solid var(--line);
-}
-.lab-meeting-strip dd {
-  margin-top: 4px;
-  font-size: 16px;
-  overflow-wrap: anywhere;
-}
-.lab-meeting-strip a:hover {
-  color: var(--accent);
-  text-decoration: underline;
-}
-
 /* Featured event as a stage panel */
 .lab-featured {
   display: flex;
@@ -1310,6 +1284,14 @@ h2 {
   border: 1px solid var(--line);
   color: #6f8b97;
 }
+/* Meeting time and room: coral marks meetings on the design card. */
+.lab-footer-meet {
+  color: var(--white);
+}
+.lab-footer-label {
+  margin-right: 8px;
+  color: var(--coral);
+}
 
 /* Page headings: small-caps eyebrow over a mono headline */
 .lab-heading .lab-eyebrow {
@@ -1353,17 +1335,6 @@ h2 {
   .lab-hero {
     padding: 16px 0 24px;
   }
-  .lab-meeting-strip {
-    grid-template-columns: 1fr 1fr;
-  }
-  .lab-meeting-strip > div:last-child {
-    grid-column: 1 / -1;
-    border-left: 0;
-    border-top: 1px solid var(--line);
-  }
-  .lab-meeting-strip > div {
-    padding: 16px;
-  }
   .lab-featured {
     flex-direction: column;
     align-items: start;
@@ -1373,15 +1344,6 @@ h2 {
   }
 }
 
-@media (max-width: 460px) {
-  .lab-meeting-strip {
-    grid-template-columns: 1fr;
-  }
-  .lab-meeting-strip > div + div {
-    border-left: 0;
-    border-top: 1px solid var(--line);
-  }
-}
 
 /* ------------------------------------------------------------------ */
 /* Contrast: give each element its own role color from the card.       */
@@ -1497,24 +1459,6 @@ h2 {
 }
 .lab-term-tabs [role="tab"][aria-selected="true"] {
   border-bottom-color: var(--coral);
-}
-
-
-/* Meeting cells: colored rule per role */
-.lab-meeting-strip > div {
-  border-top: 3px solid var(--terminal-green);
-}
-.lab-meeting-strip > div:nth-child(1) {
-  border-top-color: var(--coral);
-}
-.lab-meeting-strip > div:nth-child(2) {
-  border-top-color: var(--ice-blue);
-}
-.lab-meeting-strip > div:nth-child(2) dt {
-  color: var(--ice-blue);
-}
-.lab-meeting-strip > div:nth-child(3) dt {
-  color: var(--terminal-green);
 }
 
 /* Featured event: the card's white "Open lab" panel */
@@ -1729,9 +1673,6 @@ h2 {
 .lab-hero-copy > :nth-child(5) { animation-delay: 0.32s; }
 .lab-hero-copy > :nth-child(6) { animation-delay: 0.4s; }
 .lab-hero-copy > :nth-child(7) { animation-delay: 0.48s; }
-.lab-meeting-strip {
-  animation: lab-rise 0.8s var(--ease-out) 0.5s both;
-}
 .lab-header-inner {
   animation: lab-drop 0.6s var(--ease-out) both;
 }
@@ -1968,34 +1909,19 @@ h2 {
 .lab-competition-grid > *,
 .lab-timeline > *,
 .lab-stat-grid > *,
-.lab-meeting-strip > div,
 .lab-competition-grid > :nth-child(2),
 .lab-timeline > :nth-child(2),
-.lab-stat-grid > :nth-child(2),
-.lab-meeting-strip > div:nth-child(2) {
+.lab-stat-grid > :nth-child(2) {
   animation-delay: 0.08s;
 }
 .lab-competition-grid > :nth-child(3),
 .lab-timeline > :nth-child(3),
-.lab-stat-grid > :nth-child(3),
-.lab-meeting-strip > div:nth-child(3) {
+.lab-stat-grid > :nth-child(3) {
   animation-delay: 0.16s;
 }
 .lab-competition-grid > :nth-child(n + 4),
 .lab-timeline > :nth-child(n + 4) {
   animation-delay: 0.24s;
-}
-.lab-meeting-strip {
-  animation: none;
-}
-.lab-meeting-strip > div {
-  animation-delay: 0.55s;
-}
-.lab-meeting-strip > div:nth-child(2) {
-  animation-delay: 0.63s;
-}
-.lab-meeting-strip > div:nth-child(3) {
-  animation-delay: 0.71s;
 }
 @keyframes lab-pop {
   from {
