@@ -94,8 +94,8 @@ export default async function AboutPage() {
     <PageShell user={user} profile={profile} currentPath="/about">
       <Reveal className="lab-about-hero">
         <PageHeading
-          title="We teach, compete, and secure together."
-          description="The Security Society at LSU empowers students to build defensive and offensive skills through labs, competitions, and mentorship. We welcome every background, from first-timers curious about cyber to veterans looking to lead red and blue team operations."
+          title="Our Officers"
+          description=""
         />
         <div className="lab-actions">
           <ActionLink href="#officers">Meet the officers ↓</ActionLink>
