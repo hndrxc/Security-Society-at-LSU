@@ -45,7 +45,26 @@ function OfficerCard({ officer, index }) {
           )}
         </div>
         <div className="lab-officer-info">
-          <h3>{officer.name}</h3>
+          <h3>
+            {officer.link ? (
+              // Stretched link: its ::before covers the whole card, so the
+              // card is one click target while only the name is announced.
+              <a
+                href={officer.link}
+                className="lab-officer-link"
+                target="_blank"
+                rel="noreferrer"
+              >
+                {officer.name}
+                <span className="sr-only"> on LinkedIn (opens in a new tab)</span>
+                <span className="lab-officer-link-icon" aria-hidden="true">
+                  ↗
+                </span>
+              </a>
+            ) : (
+              officer.name
+            )}
+          </h3>
           <p className="lab-officer-role">{officer.role}</p>
           {officer.description && (
             <p className="lab-officer-bio">{officer.description}</p>

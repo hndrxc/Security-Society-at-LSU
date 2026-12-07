@@ -2186,3 +2186,34 @@ h2 {
     margin-top: 16px;
   }
 }
+
+/* Officer cards link to LinkedIn: the name link stretches over the card. */
+.lab-officer-link::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.lab-officer-link-icon {
+  display: inline-block;
+  margin-left: 8px;
+  font-size: 0.8em;
+  color: var(--ice-blue);
+  transition: transform 0.2s var(--ease-out);
+}
+.lab-officer:hover .lab-officer-link,
+.lab-officer-link:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 2px;
+}
+.lab-officer:hover .lab-officer-link-icon {
+  transform: translate(2px, -2px);
+}
+.lab-officer-link:focus-visible {
+  outline: none;
+}
+.lab-officer:has(.lab-officer-link:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
