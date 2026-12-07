@@ -560,7 +560,7 @@ h2 {
 }
 .lab-wordmark {
   display: block;
-  width: 240px;
+  width: 320px;
   max-width: 100%;
   height: auto;
   /* One L-stem of clear space around the wordmark. */
@@ -1041,7 +1041,7 @@ h2 {
     min-height: 300px;
   }
   .lab-wordmark {
-    width: 200px;
+    width: 240px;
   }
   .lab-meeting-strip {
     grid-template-columns: 1fr 1fr;
