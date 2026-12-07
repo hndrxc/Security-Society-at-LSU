@@ -1,5 +1,5 @@
 import PageShell from "@/components/layout/PageShell";
-import { ActionLink, PageHeading, Panel } from "@/components/ui/primitives";
+import { ActionLink, PageHeading } from "@/components/ui/primitives";
 import Reveal from "@/components/ui/Reveal";
 import OfficerGrid from "@/components/about/OfficerGrid";
 import { getAuthData } from "../../../utils/auth/getAuthData";
