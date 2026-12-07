@@ -68,15 +68,6 @@ const officers = [
     link: "https://www.linkedin.com/in/alyvia-whitney-72a8a5380",
   },
   {
-    name: "Cole Cadarette",
-    role: "Ambassador on Hiatus",
-    team: "Ambassadors",
-    photoPath: "cole.jpg",
-    description:
-      "Ambassador for the club, responsible for representing the club at events and promoting the club to potential members.",
-    link: "https://www.linkedin.com/in/cole-cadarette-195957429",
-  },
-  {
     name: "Hunter Scarborough",
     role: "Ambassador",
     team: "Ambassadors",
@@ -93,6 +84,15 @@ const officers = [
     description:
       "Ambassador for the club, responsible for representing the club at events and promoting the club to potential members.",
     link: "https://www.linkedin.com/in/brianna-mccleary-a0b0a72b1",
+  },
+  {
+    name: "Cole Cadarette",
+    role: "Ambassador on Hiatus",
+    team: "Ambassadors",
+    photoPath: "cole.jpg",
+    description:
+      "Ambassador for the club, responsible for representing the club at events and promoting the club to potential members.",
+    link: "https://www.linkedin.com/in/cole-cadarette-195957429",
   },
   {
     name: "Bennett Marceaux",
