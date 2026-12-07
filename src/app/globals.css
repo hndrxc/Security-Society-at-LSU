@@ -137,6 +137,10 @@ h2 {
   isolation: isolate;
   background: var(--background);
 }
+.lab-above-fold {
+  min-height: 100vh;
+  min-height: 100svh;
+}
 .lab-page::before {
   /* Fine grain over the ink, like an old CRT. */
   content: "";
@@ -2109,8 +2113,8 @@ h2 {
   }
 }
 
-/* Home: fit the whole lander (hero, featured event, footer) in one screen
-   on common desktop sizes such as 1366x768 and up. */
+/* Home: fit the hero and featured event in one screen on common desktop
+   sizes such as 1366x768 and up. The footer sits below the fold. */
 @media (min-width: 900px) {
   .lab-page:has(.lab-hero) .lab-header-inner {
     padding-top: 16px;
@@ -2131,9 +2135,5 @@ h2 {
   }
   .lab-page:has(.lab-hero) .lab-featured {
     margin-top: 16px;
-  }
-  .lab-page:has(.lab-hero) .lab-footer {
-    padding-top: 16px;
-    padding-bottom: 16px;
   }
 }

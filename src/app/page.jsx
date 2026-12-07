@@ -97,12 +97,11 @@ export default async function Home() {
           </div>
         </div>
       </section>
-      <ScrollHint targetId={featuredEvent ? "featured-event" : "site-footer"} />
+      <ScrollHint targetId="site-footer" />
       {featuredEvent && (
         <Reveal delay={0.1}>
           <Panel
             as="aside"
-            id="featured-event"
             aria-label="Featured event"
             className={isLive ? "lab-featured lab-live" : "lab-featured"}
           >

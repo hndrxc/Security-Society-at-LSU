@@ -13,15 +13,19 @@ export default function PageShell({
 }) {
   return (
     <PageBackground showReplay={currentPath === "/"}>
-      <Navbar user={user} profile={profile} currentPath={currentPath} />
-      <TransitionRegion name="page-content">
-        <main
-          id="main-content"
-          className={`lab-container ${wide ? "lab-container--wide" : ""} ${className}`}
-        >
-          {children}
-        </main>
-      </TransitionRegion>
+      {/* Header and content fill at least one full screen, so the footer
+          always starts just below the fold and is reached by scrolling. */}
+      <div className="lab-above-fold">
+        <Navbar user={user} profile={profile} currentPath={currentPath} />
+        <TransitionRegion name="page-content">
+          <main
+            id="main-content"
+            className={`lab-container ${wide ? "lab-container--wide" : ""} ${className}`}
+          >
+            {children}
+          </main>
+        </TransitionRegion>
+      </div>
       <SiteFooter />
     </PageBackground>
   );
