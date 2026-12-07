@@ -138,8 +138,14 @@ h2 {
   background: var(--background);
 }
 .lab-above-fold {
+  display: flex;
+  flex-direction: column;
   min-height: 100vh;
   min-height: 100svh;
+}
+.lab-above-fold > main {
+  flex: 1 0 auto;
+  width: 100%;
 }
 .lab-page::before {
   /* Fine grain over the ink, like an old CRT. */
@@ -2120,9 +2126,14 @@ h2 {
     padding-top: 16px;
     padding-bottom: 8px;
   }
+  /* Center the hero and featured event in the space under the header,
+     keeping clear of the scroll hint at the bottom. */
   .lab-page:has(.lab-hero) .lab-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
     padding-top: 8px;
-    padding-bottom: 16px;
+    padding-bottom: 72px;
   }
   .lab-page:has(.lab-hero) .lab-hero {
     padding: 16px 0;
