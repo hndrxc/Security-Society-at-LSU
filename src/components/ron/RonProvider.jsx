@@ -21,6 +21,8 @@ export default function RonProvider({ children }) {
         return;
       }
 
+      // Browser autofill fires key events with no key; ignore them.
+      if (typeof e.key !== 'string') return;
       const key = e.key.toLowerCase();
 
       heldKeys.add(key);
@@ -31,8 +33,8 @@ export default function RonProvider({ children }) {
     };
 
     const handleKeyUp = (e) => {
-      const key = e.key.toLowerCase();
-      heldKeys.delete(key);
+      if (typeof e.key !== 'string') return;
+      heldKeys.delete(e.key.toLowerCase());
     };
 
     // Clear held keys when window loses focus
