@@ -14,7 +14,7 @@ export const revalidate = 60;
 const discordServerId = process.env.NEXT_PUBLIC_DISCORD_SERVER_ID;
 const discordInvite = process.env.NEXT_PUBLIC_DISCORD_INVITE;
 
-const TRACKS = ["Web", "Crypto", "Pwn", "Forensics", "OSINT", "Reversing"];
+const VALUES = ["Security", "Networking", "AI", "Forensics", "RE"];
 
 export default async function Home() {
   const supabase = await createClient();
@@ -114,9 +114,9 @@ export default async function Home() {
             )}
           </div>
           <div className="lab-tracks">
-            <span className="lab-eyebrow">We practice</span>
+            <span className="lab-eyebrow">Our Values</span>
             <ul>
-              {TRACKS.map((t) => (
+              {VALUES.map((t) => (
                 <li key={t}>{t}</li>
               ))}
             </ul>
