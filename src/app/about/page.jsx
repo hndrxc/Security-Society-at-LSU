@@ -94,15 +94,12 @@ export default async function AboutPage() {
     <PageShell user={user} profile={profile} currentPath="/about">
       <Reveal className="lab-about-hero">
         <PageHeading
-          title="Our Officers"
+          title="Meet our officers"
           description=""
         />
       </Reveal>
       <section id="officers">
         <div className="lab-section-title">
-          <div>
-            <h2>Meet the Officers</h2>
-          </div>
           <ActionLink
             href="mailto:securitysocietylsu@protonmail.com"
             variant="secondary"
