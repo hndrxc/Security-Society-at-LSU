@@ -475,13 +475,30 @@ h2 {
 }
 .lab-about-hero {
   padding: 32px 0 0;
-  max-width: 880px;
 }
 .lab-about-hero .lab-heading {
   margin-bottom: 0;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line);
 }
-#officers > .lab-section-title {
-  margin: 24px 0 32px;
+.lab-team {
+  margin-top: 40px;
+}
+.lab-team-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.lab-team-head h2 {
+  font: 700 14px/20px var(--font-oxanium), sans-serif;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+.lab-team-count {
+  font: 700 12px/20px var(--font-plex-mono), ui-monospace, monospace;
+  color: var(--muted);
 }
 .lab-about-hero .lab-heading h1 {
   font-size: clamp(2rem, 4vw, 3rem);
@@ -499,8 +516,13 @@ h2 {
 }
 .lab-officers {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+@media (max-width: 1279px) {
+  .lab-officers {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 .lab-officer {
   overflow: hidden;
@@ -509,7 +531,7 @@ h2 {
   container-type: inline-size;
 }
 .lab-portrait {
-  height: 260px;
+  aspect-ratio: 4 / 5;
   position: relative;
   background: linear-gradient(135deg, #0a2735, var(--surface));
   overflow: hidden;
@@ -535,17 +557,27 @@ h2 {
   font-size: 11px;
 }
 .lab-officer-info {
-  padding: 24px;
+  padding: 16px 20px 20px;
+  border-top: 1px solid var(--line);
 }
 .lab-officer h3 {
-  font-size: 21px;
-  letter-spacing: -0.02em;
-  margin: 10px 0 6px;
+  font-size: 18px;
+  line-height: 24px;
+  letter-spacing: -0.01em;
+  margin: 0;
 }
-.lab-officer-info > p:last-child {
-  color: var(--muted);
+.lab-officer-role {
+  margin-top: 4px;
+  font: 700 12px/18px var(--font-oxanium), sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.lab-officer-bio {
+  margin-top: 12px;
   font-size: 13px;
-  margin-top: 18px;
+  line-height: 20px;
+  color: var(--muted);
 }
 .lab-workspace {
   display: grid;
@@ -853,7 +885,7 @@ h2 {
     grid-template-columns: 1fr;
   }
   .lab-portrait {
-    height: 300px;
+    aspect-ratio: 4 / 3;
   }
   .lab-stat-grid {
     grid-template-columns: 1fr;

@@ -102,28 +102,44 @@ const officers = [
   // },
 ];
 
+const TEAM_LABELS = { Officer: "Officers" };
+
 export default async function AboutPage() {
   const { user, profile } = await getAuthData();
+  const teams = [...new Set(officers.map((officer) => officer.team))].map(
+    (team) => ({
+      team,
+      label: TEAM_LABELS[team] ?? team,
+      members: officers.filter((officer) => officer.team === team),
+    }),
+  );
 
   return (
     <PageShell user={user} profile={profile} currentPath="/about">
       <Reveal className="lab-about-hero">
-        <PageHeading
-          title="Meet our officers"
-          description=""
-        />
-      </Reveal>
-      <section id="officers">
-        <div className="lab-section-title">
+        <PageHeading title="Meet our officers">
           <ActionLink
             href="mailto:securitysocietylsu@protonmail.com"
             variant="secondary"
           >
             Contact us ↗
           </ActionLink>
-        </div>
-        <OfficerGrid officers={officers} />
-      </section>
+        </PageHeading>
+      </Reveal>
+      {teams.map(({ team, label, members }) => {
+        const headingId = `team-${team.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+        return (
+          <section key={team} className="lab-team" aria-labelledby={headingId}>
+            <header className="lab-team-head">
+              <h2 id={headingId}>{label}</h2>
+              <span className="lab-team-count" aria-hidden="true">
+                {String(members.length).padStart(2, "0")}
+              </span>
+            </header>
+            <OfficerGrid officers={members} />
+          </section>
+        );
+      })}
     </PageShell>
   );
 }

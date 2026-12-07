@@ -20,7 +20,7 @@ function OfficerCard({ officer, index }) {
     .toUpperCase();
   const showImage = url && url !== failedUrl;
   return (
-    <Reveal interactive delay={(index % 3) * 0.06}>
+    <Reveal interactive delay={(index % 4) * 0.06}>
       <article className="lab-panel lab-officer">
         <div className="lab-portrait">
           {showImage ? (
@@ -28,7 +28,7 @@ function OfficerCard({ officer, index }) {
               src={url}
               alt={`${officer.name} headshot`}
               fill
-              sizes="(min-width: 1000px) 360px, (min-width: 460px) 45vw, 90vw"
+              sizes="(min-width: 1280px) 300px, (min-width: 1000px) 33vw, (min-width: 460px) 50vw, 100vw"
               className="object-cover"
               unoptimized
               onError={() => setFailedUrl(url)}
@@ -45,10 +45,11 @@ function OfficerCard({ officer, index }) {
           )}
         </div>
         <div className="lab-officer-info">
-          <p className="lab-eyebrow">{officer.team}</p>
           <h3>{officer.name}</h3>
-          <p className="text-amber-300 text-sm">{officer.role}</p>
-          <p>{officer.description}</p>
+          <p className="lab-officer-role">{officer.role}</p>
+          {officer.description && (
+            <p className="lab-officer-bio">{officer.description}</p>
+          )}
         </div>
       </article>
     </Reveal>
