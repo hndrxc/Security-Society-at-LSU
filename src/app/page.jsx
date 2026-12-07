@@ -6,10 +6,7 @@ import { createClient } from "../../utils/supabase/server";
 import { getAuthData } from "../../utils/auth/getAuthData";
 import { getLiveCtfEvent } from "../../utils/events/ctf";
 import { getVisibleEvents } from "../../utils/events/visible";
-import {
-  DEFAULT_TIME_ZONE,
-  formatDateTime,
-} from "../../utils/events/format";
+import { DEFAULT_TIME_ZONE, formatDateTime } from "../../utils/events/format";
 
 export const revalidate = 60;
 
@@ -75,7 +72,7 @@ export default async function Home() {
   return (
     <PageShell user={user} profile={profile} currentPath="/">
       <section className="lab-hero">
-        <Reveal className="lab-hero-copy">
+        <div className="lab-hero-copy">
           <p className="lab-eyebrow lab-eyebrow--workshop">
             LSU&apos;s cybersecurity club since 2017
           </p>
@@ -83,6 +80,7 @@ export default async function Home() {
             Stay curious.
             <br />
             <em>Stay secure</em>.
+            <span className="lab-caret" aria-hidden="true" />
           </h1>
           <p className="lab-hero-sub">
             We run hands-on workshops, compete in CTFs, and connect students
@@ -119,7 +117,7 @@ export default async function Home() {
               ))}
             </ul>
           </div>
-        </Reveal>
+        </div>
       </section>
       <dl className="lab-meeting-strip">
         <div>
@@ -140,44 +138,46 @@ export default async function Home() {
         </div>
       </dl>
       {featuredEvent && (
-        <Panel
-          as="aside"
-          aria-label="Featured event"
-          className={isLive ? "lab-featured lab-live" : "lab-featured"}
-        >
-          <div>
-            <Badge tone={isLive ? "active" : "gold"}>
-              {isLive ? "Happening now" : "Next event"}
-            </Badge>
-            <h2>{featuredEvent.title}</h2>
-            {isLive ? (
-              featuredEvent.location && (
-                <p className="lab-muted">{featuredEvent.location}</p>
-              )
-            ) : (
-              <>
-                <p className="lab-muted">
-                  {formatDateTime(
-                    featuredEvent.starts_at,
-                    featuredEvent.timezone || DEFAULT_TIME_ZONE,
-                  )}
-                </p>
-                {featuredEvent.location && (
+        <Reveal delay={0.1}>
+          <Panel
+            as="aside"
+            aria-label="Featured event"
+            className={isLive ? "lab-featured lab-live" : "lab-featured"}
+          >
+            <div>
+              <Badge tone={isLive ? "active" : "gold"}>
+                {isLive ? "Happening now" : "Next event"}
+              </Badge>
+              <h2>{featuredEvent.title}</h2>
+              {isLive ? (
+                featuredEvent.location && (
                   <p className="lab-muted">{featuredEvent.location}</p>
-                )}
-              </>
+                )
+              ) : (
+                <>
+                  <p className="lab-muted">
+                    {formatDateTime(
+                      featuredEvent.starts_at,
+                      featuredEvent.timezone || DEFAULT_TIME_ZONE,
+                    )}
+                  </p>
+                  {featuredEvent.location && (
+                    <p className="lab-muted">{featuredEvent.location}</p>
+                  )}
+                </>
+              )}
+            </div>
+            {isLive ? (
+              <ActionLink href={ctfHref}>
+                Open CTF <span aria-hidden="true">↗</span>
+              </ActionLink>
+            ) : (
+              <ActionLink href="/events" variant="secondary">
+                All events <span aria-hidden="true">→</span>
+              </ActionLink>
             )}
-          </div>
-          {isLive ? (
-            <ActionLink href={ctfHref}>
-              Open CTF <span aria-hidden="true">↗</span>
-            </ActionLink>
-          ) : (
-            <ActionLink href="/events" variant="secondary">
-              All events <span aria-hidden="true">→</span>
-            </ActionLink>
-          )}
-        </Panel>
+          </Panel>
+        </Reveal>
       )}
       {discordServerId && (
         <Panel aria-labelledby="discord-heading" className="lab-discord">

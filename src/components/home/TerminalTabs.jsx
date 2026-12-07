@@ -60,7 +60,10 @@ export default function TerminalTabs({ tabs }) {
         <span className="lab-term-prompt" aria-hidden="true">
           $
         </span>
-        <code>{tab.command}</code>
+        <code key={tab.id}>
+          <span className="lab-term-typed">{tab.command}</span>
+          <span className="lab-term-cursor" aria-hidden="true" />
+        </code>
         <button type="button" className="lab-term-copy" onClick={copy}>
           {copied ? "Copied" : "Copy"}
         </button>
