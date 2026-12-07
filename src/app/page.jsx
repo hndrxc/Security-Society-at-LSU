@@ -15,7 +15,6 @@ export const revalidate = 60;
 const discordServerId = process.env.NEXT_PUBLIC_DISCORD_SERVER_ID;
 const discordInvite = process.env.NEXT_PUBLIC_DISCORD_INVITE;
 
-const VALUES = ["Security", "Networking", "AI", "Forensics", "RE"];
 
 export default async function Home() {
   const supabase = await createClient();
@@ -105,7 +104,7 @@ export default async function Home() {
           <div data-intro-layer="shell" data-intro-step="2">
             <TerminalTabs tabs={terminalTabs} />
           </div>
-          <div className="lab-actions" data-intro-layer="values">
+          <div className="lab-actions" data-intro-layer="actions">
             {discordInvite ? (
               <>
                 <ActionLink
@@ -122,18 +121,6 @@ export default async function Home() {
             ) : (
               <ActionLink href="/ctf">View CTFs</ActionLink>
             )}
-          </div>
-          <div
-            className="lab-tracks"
-            data-intro-layer="values"
-            data-intro-step="1"
-          >
-            <span className="lab-eyebrow">Our Values</span>
-            <ul>
-              {VALUES.map((t) => (
-                <li key={t}>{t}</li>
-              ))}
-            </ul>
           </div>
         </div>
       </section>

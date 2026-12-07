@@ -18,7 +18,7 @@ import {
 
 const ROUTE_FADE = 200;
 const LOAD_DEADLINE = 5_000;
-const ALL_LAYERS = "ground moon chrome headline shell values footer";
+const ALL_LAYERS = "ground moon chrome headline shell actions footer";
 
 function focusBody() {
   const body = document.body;

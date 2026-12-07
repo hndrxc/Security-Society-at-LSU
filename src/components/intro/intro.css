@@ -134,7 +134,7 @@ html[data-intro="running"]:not([data-intro-reached~="moon"]) [data-intro-layer="
 html[data-intro="running"]:not([data-intro-reached~="chrome"]) [data-intro-layer="chrome"],
 html[data-intro="running"]:not([data-intro-reached~="headline"]) [data-intro-layer="headline"],
 html[data-intro="running"]:not([data-intro-reached~="shell"]) [data-intro-layer="shell"],
-html[data-intro="running"]:not([data-intro-reached~="values"]) [data-intro-layer="values"],
+html[data-intro="running"]:not([data-intro-reached~="actions"]) [data-intro-layer="actions"],
 html[data-intro="running"]:not([data-intro-reached~="footer"]) [data-intro-layer="footer"] {
   opacity: 0 !important;
 }
@@ -195,7 +195,7 @@ html[data-intro="running"][data-intro-reached~="chrome"] nav[data-intro-layer="c
 html[data-intro="running"][data-intro-reached~="chrome"] nav[data-intro-layer="chrome"] li:nth-child(6) { animation-delay: 200ms; }
 html[data-intro="running"][data-intro-reached~="headline"] [data-intro-layer="headline"],
 html[data-intro="running"][data-intro-reached~="shell"] [data-intro-layer="shell"],
-html[data-intro="running"][data-intro-reached~="values"] [data-intro-layer="values"],
+html[data-intro="running"][data-intro-reached~="actions"] [data-intro-layer="actions"],
 html[data-intro="running"][data-intro-reached~="footer"] [data-intro-layer="footer"] {
   animation: intro-item-in 350ms var(--ease-out) both;
 }

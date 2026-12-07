@@ -64,7 +64,7 @@ export const scriptSteps = [
     error: ['Unknown command: "rnu"'],
     fixed: "npm run build",
     output: routeTable,
-    layer: "values",
+    layer: "actions",
     docked: true,
   },
   { kind: "wildcard", slot: 1 },
