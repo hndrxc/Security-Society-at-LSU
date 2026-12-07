@@ -1,5 +1,6 @@
 import { IBM_Plex_Mono, Oxanium } from "next/font/google";
 import "./globals.css";
+import "./mobile.css";
 import { Analytics } from "@vercel/analytics/next";
 import RonProvider from "@/components/ron/RonProvider";
 import IntroGate from "@/components/intro/IntroGate";

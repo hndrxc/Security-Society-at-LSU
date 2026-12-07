@@ -686,7 +686,7 @@
   }
 
   .heroTitle {
-    font-size: clamp(3rem, 15vw, 5rem);
+    font-size: clamp(2.5rem, 13vw, 5rem);
   }
 
   .heroDescription {
