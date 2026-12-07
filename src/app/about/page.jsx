@@ -7,7 +7,7 @@ import { getAuthData } from "../../../utils/auth/getAuthData";
 const officers = [
   {
     name: "Peyton 'Tai' Tran",
-    role: "God Emporer (President)",
+    role: "God Emperor (President)",
     team: "Officer",
     photoPath: "tai.png",
     description:
