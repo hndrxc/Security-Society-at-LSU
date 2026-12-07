@@ -1,6 +1,6 @@
 import Link from "next/link";
 import MobileNavigation from "./MobileNavigation";
-import { Avatar } from "@/components/brand/Logo";
+import { Wordmark } from "@/components/brand/Logo";
 import { NavIcon } from "@/components/nav/icons";
 import { NAV_LINKS, isCurrent } from "@/components/nav/links";
 
@@ -27,11 +27,7 @@ export default function Navbar({ user, profile, currentPath = "/" }) {
             className="lab-brand"
             aria-label="Security Society at LSU home"
           >
-            <Avatar className="lab-nav-logo" title="" />
-            <span className="lab-brand-text">
-              <strong>SSL</strong>
-              <small>Security Society at LSU</small>
-            </span>
+            <Wordmark className="lab-nav-logo" title="" />
           </Link>
           <div className="lab-header-actions">
             {discordInvite && (

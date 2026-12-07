@@ -968,26 +968,12 @@ h2 {
   gap: 12px;
   min-width: 0;
 }
+/* Full >SSL wordmark; the design card asks for 180px wide and up. */
 .lab-nav-logo {
-  width: 32px;
-  height: 32px;
+  display: block;
+  width: 180px;
+  height: auto;
   flex-shrink: 0;
-}
-.lab-brand-text {
-  display: grid;
-  line-height: 1.1;
-}
-.lab-brand strong {
-  font-family: var(--font-plex-mono), ui-monospace, monospace;
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--white);
-}
-.lab-brand small {
-  font: 700 10px/1.4 var(--font-oxanium), sans-serif;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--muted);
 }
 .lab-header-actions {
   display: flex;
@@ -1334,8 +1320,13 @@ h2 {
   body:has(.lab-rail) {
     padding-left: 96px;
   }
+  /* Pull the header out of the rail gutter so the logo's left edge lines
+     up with the rail's left edge (both at 24px). */
+  .lab-header {
+    margin-left: -96px;
+  }
   .lab-header-inner {
-    padding: 24px 32px 16px;
+    padding: 24px 32px 16px 24px;
   }
   .lab-rail {
     display: block;
