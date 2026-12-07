@@ -376,21 +376,6 @@ h2 {
   font-size: 22px;
   margin: 12px 0 4px;
 }
-.lab-discord {
-  margin-top: 28px;
-}
-.lab-discord h2 {
-  font-size: 28px;
-  letter-spacing: -0.02em;
-  margin: 20px 0 12px;
-}
-.lab-discord iframe {
-  border: 0;
-  width: 100%;
-  height: 300px;
-  margin-top: 24px;
-  border-radius: 0;
-}
 .lab-timeline {
   display: grid;
   gap: 24px;
@@ -1182,16 +1167,6 @@ h2 {
   font-style: normal;
   color: var(--accent);
 }
-.lab-hero-sub {
-  max-width: 560px;
-  color: var(--muted);
-  font-size: 18px;
-  line-height: 28px;
-}
-.lab-hero-sub strong {
-  color: var(--white);
-  font-weight: 600;
-}
 .lab-greeting {
   margin: 24px 0 8px;
   font: 500 14px/20px var(--font-plex-mono), ui-monospace, monospace;
@@ -1317,18 +1292,6 @@ h2 {
   font-size: 24px;
   margin: 8px 0 4px;
 }
-.lab-discord {
-  margin-top: 24px;
-}
-.lab-discord h2 {
-  font-size: 24px;
-  margin-bottom: 16px;
-}
-.lab-discord iframe {
-  width: 100%;
-  height: 300px;
-  border: 0;
-}
 
 /* Footer bar */
 .lab-footer {
@@ -1401,10 +1364,6 @@ h2 {
 @media (max-width: 760px) {
   .lab-hero {
     padding: 16px 0 24px;
-  }
-  .lab-hero-sub {
-    font-size: 16px;
-    line-height: 24px;
   }
   .lab-meeting-strip {
     grid-template-columns: 1fr 1fr;
