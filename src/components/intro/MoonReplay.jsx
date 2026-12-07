@@ -5,8 +5,7 @@ import { requestIntroReplay } from "./storage";
 
 // The replay control lives inside the moon: the dithered horizon circle in
 // the bottom-right corner. Hovering it wakes the moon up; clicking replays
-// the intro. Off the home page it is a client-side link home, and the queued
-// replay starts once "/" mounts.
+// the intro. It renders only on the home page (see PageShell).
 export default function MoonReplay() {
   return (
     <Link

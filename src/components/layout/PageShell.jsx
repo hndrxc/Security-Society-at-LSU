@@ -12,7 +12,7 @@ export default function PageShell({
   className = "",
 }) {
   return (
-    <PageBackground>
+    <PageBackground showReplay={currentPath === "/"}>
       <Navbar user={user} profile={profile} currentPath={currentPath} />
       <TransitionRegion name="page-content">
         <main

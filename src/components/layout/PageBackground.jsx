@@ -1,6 +1,10 @@
 import MoonReplay from "@/components/intro/MoonReplay";
 
-export default function PageBackground({ children, className = "" }) {
+export default function PageBackground({
+  children,
+  className = "",
+  showReplay = false,
+}) {
   return (
     <div className={`lab-page ${className}`} data-intro-surface>
       <div className="lab-stars" aria-hidden="true" data-intro-layer="ground" />
@@ -9,10 +13,10 @@ export default function PageBackground({ children, className = "" }) {
         aria-hidden="true"
         data-intro-layer="ground"
       />
-      {/* The moon: a dithered horizon circle rising from the bottom-right,
-          with the intro replay control inside it. */}
+      {/* The moon: a dithered horizon circle rising from the bottom-right.
+          On the home page it also holds the intro replay control. */}
       <div className="lab-horizon" aria-hidden="true" data-intro-layer="moon" />
-      <MoonReplay />
+      {showReplay && <MoonReplay />}
       <div className="lab-scan" aria-hidden="true" data-intro-layer="ground" />
       {children}
     </div>

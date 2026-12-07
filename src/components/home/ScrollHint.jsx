@@ -2,15 +2,24 @@
 import { useEffect, useState } from "react";
 
 // A small bobbing arrow at the bottom of the landing view that hints there is
-// more below. It fades out as soon as the visitor starts scrolling.
+// more below. It fades out as soon as the visitor starts scrolling, and
+// stays hidden when the whole page already fits in the window.
 export default function ScrollHint({ targetId }) {
   const [hidden, setHidden] = useState(false);
 
   useEffect(() => {
-    const update = () => setHidden(window.scrollY > 40);
+    const update = () => {
+      const root = document.documentElement;
+      const fits = root.scrollHeight <= window.innerHeight + 8;
+      setHidden(fits || window.scrollY > 40);
+    };
     update();
     window.addEventListener("scroll", update, { passive: true });
-    return () => window.removeEventListener("scroll", update);
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
   }, []);
 
   return (

@@ -1255,7 +1255,7 @@ h2 {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 24px;
+  gap: 8px 16px;
   font: 700 12px/20px var(--font-oxanium), sans-serif;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -2106,5 +2106,34 @@ h2 {
   /* Center under the content column, not the rail. */
   .lab-scroll-hint {
     margin-left: 28px;
+  }
+}
+
+/* Home: fit the whole lander (hero, featured event, footer) in one screen
+   on common desktop sizes such as 1366x768 and up. */
+@media (min-width: 900px) {
+  .lab-page:has(.lab-hero) .lab-header-inner {
+    padding-top: 16px;
+    padding-bottom: 8px;
+  }
+  .lab-page:has(.lab-hero) .lab-container {
+    padding-top: 8px;
+    padding-bottom: 16px;
+  }
+  .lab-page:has(.lab-hero) .lab-hero {
+    padding: 16px 0;
+  }
+  .lab-page:has(.lab-hero) .lab-hero h1 {
+    margin: 8px 0 16px;
+  }
+  .lab-page:has(.lab-hero) .lab-greeting {
+    margin-top: 16px;
+  }
+  .lab-page:has(.lab-hero) .lab-featured {
+    margin-top: 16px;
+  }
+  .lab-page:has(.lab-hero) .lab-footer {
+    padding-top: 16px;
+    padding-bottom: 16px;
   }
 }
