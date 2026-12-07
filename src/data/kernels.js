@@ -9,7 +9,7 @@ export const kernels = [
       "Learn cyber from the ground up with beginner CTFs, guided learning, and a foundation for your first opportunity.",
     description:
       "Start with the fundamentals and build your skills alongside other beginners. HiFoB brings structure to learning cybersecurity, with hands-on practice and pre-made curriculums to help you find your footing.",
-    colonel: "Bennett Marceaux / Ronald Gibson",
+    colonel: "Bennett Hanchey",
     activities: [
       "Work through beginner CTFs on Hack The Box and TryHackMe.",
       "Follow structured learning paths such as pwn.college.",
@@ -29,7 +29,7 @@ export const kernels = [
       "Explore vulnerability research, malware development, and real-world software and hardware with a project team.",
     description:
       "Dig into how systems break and what it takes to discover a vulnerability. KHAN focuses on vulnerability research and malware development, including exploration of end-of-life software and hardware.",
-    colonel: "Ronald Gibson",
+    colonel: "Jordan Arcuri",
     activities: [
       "Research vulnerabilities in real software and hardware.",
       "Explore zero-day discovery and malware development.",
@@ -49,7 +49,7 @@ export const kernels = [
       "Build home labs, learn industry tools, and create an at-home security operations center with a defensive focus.",
     description:
       "Build an environment where you can learn by doing. S.H.I.E.L.D is a defensive-oriented Kernel focused on home infrastructure, hands-on blue team experience, and the tools used in the industry.",
-    colonel: "Cole Cadarette",
+    colonel: "Carter Hendricks",
     activities: [
       "Create home labs for hands-on blue team practice.",
       "Learn to use tools commonly used in the industry.",
