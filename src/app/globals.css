@@ -2251,3 +2251,70 @@ h2 {
     gap: 4px;
   }
 }
+
+/* Landing scroll hint: a quiet arrow that bobs at the bottom of the view. */
+.lab-scroll-hint {
+  position: fixed;
+  z-index: 30;
+  left: 50%;
+  bottom: 24px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-left: -20px;
+  border: 1px solid rgb(194 234 242 / 0.25);
+  color: var(--ice-blue);
+  background: rgb(0 18 27 / 0.6);
+  backdrop-filter: blur(4px);
+  opacity: 0.7;
+  animation: lab-hint-in 0.6s var(--ease-out) 1.4s both;
+  transition:
+    opacity 0.3s,
+    color 0.2s,
+    border-color 0.2s;
+}
+.lab-scroll-hint:hover {
+  opacity: 1;
+  color: var(--terminal-green);
+  border-color: var(--terminal-green);
+}
+.lab-scroll-hint svg {
+  animation: lab-bob 2s ease-in-out 2s infinite;
+}
+.lab-scroll-hint[data-hidden] {
+  animation: none;
+  opacity: 0;
+  pointer-events: none;
+}
+@keyframes lab-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+@keyframes lab-hint-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.7;
+  }
+}
+@media (max-width: 760px) {
+  .lab-scroll-hint {
+    left: auto;
+    right: 16px;
+    bottom: 16px;
+    margin-left: 0;
+  }
+}
+@media (min-width: 900px) {
+  /* Center under the content column, not the rail. */
+  .lab-scroll-hint {
+    margin-left: 28px;
+  }
+}

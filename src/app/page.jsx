@@ -3,6 +3,7 @@ import { ActionLink, Badge, Panel } from "@/components/ui/primitives";
 import Reveal from "@/components/ui/Reveal";
 import TerminalTabs from "@/components/home/TerminalTabs";
 import ScrambleText from "@/components/home/ScrambleText";
+import ScrollHint from "@/components/home/ScrollHint";
 import { createClient } from "../../utils/supabase/server";
 import { getAuthData } from "../../utils/auth/getAuthData";
 import { getLiveCtfEvent } from "../../utils/events/ctf";
@@ -123,7 +124,8 @@ export default async function Home() {
           </div>
         </div>
       </section>
-      <dl className="lab-meeting-strip">
+      <ScrollHint targetId="meetings" />
+      <dl className="lab-meeting-strip" id="meetings">
         <div>
           <dt className="lab-eyebrow lab-eyebrow--meeting">Weekly meetings</dt>
           <dd>Fridays / 6:00–7:30 PM</dd>
