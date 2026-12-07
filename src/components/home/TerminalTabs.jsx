@@ -1,22 +1,11 @@
 "use client";
 import { useId, useState } from "react";
 
-// Tabbed prompt block: pick a tab, read the line, copy it.
+// Tabbed prompt block: pick a tab, read the line.
 export default function TerminalTabs({ tabs }) {
   const [active, setActive] = useState(0);
-  const [copied, setCopied] = useState(false);
   const baseId = useId();
   const tab = tabs[active];
-
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(tab.copy ?? tab.command);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1600);
-    } catch {
-      setCopied(false);
-    }
-  }
 
   return (
     <div className="lab-term">
@@ -31,17 +20,13 @@ export default function TerminalTabs({ tabs }) {
               aria-selected={i === active}
               aria-controls={`${baseId}-panel`}
               tabIndex={i === active ? 0 : -1}
-              onClick={() => {
-                setActive(i);
-                setCopied(false);
-              }}
+              onClick={() => setActive(i)}
               onKeyDown={(e) => {
                 if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
                 const next =
                   (active + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) %
                   tabs.length;
                 setActive(next);
-                setCopied(false);
                 document.getElementById(`${baseId}-tab-${next}`)?.focus();
               }}
             >
@@ -64,13 +49,7 @@ export default function TerminalTabs({ tabs }) {
           <span className="lab-term-typed">{tab.command}</span>
           <span className="lab-term-cursor" aria-hidden="true" />
         </code>
-        <button type="button" className="lab-term-copy" onClick={copy}>
-          {copied ? "Copied" : "Copy"}
-        </button>
       </div>
-      <span className="sr-only" role="status">
-        {copied ? "Copied to clipboard" : ""}
-      </span>
     </div>
   );
 }

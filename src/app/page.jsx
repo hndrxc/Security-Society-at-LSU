@@ -49,7 +49,6 @@ export default async function Home() {
             label: "Join",
             note: "Discord",
             command: `open ${discordInvite.replace(/^https?:\/\//, "")}`,
-            copy: discordInvite,
           },
         ]
       : []),
@@ -58,14 +57,12 @@ export default async function Home() {
       label: "Meet",
       note: "Fridays · 6:00–7:30 PM",
       command: "cd PFT-1225 && ./meeting --friday 18:00",
-      copy: "PFT 1225, Fridays 6:00–7:30 PM",
     },
     {
       id: "hack",
       label: "Hack",
       note: "Live CTFs",
       command: "open cyberclublsu.com/ctf",
-      copy: "https://cyberclublsu.com/ctf",
     },
   ];
 
