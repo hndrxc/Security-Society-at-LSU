@@ -7,24 +7,31 @@ import { getAuthData } from "../../../utils/auth/getAuthData";
 const officers = [
   {
     name: "Peyton 'Tai' Tran",
-    role: "President",
+    role: "God Emporer (President)",
     team: "Officer",
     photoPath: "tai.png",
     description:
       "Responsible for role and task delegation as well as overall management of club. Any uncertainty, ask me",
   },
   {
-    name: "Bennett Marceaux",
+    name: "Adam Zumwalt",
     role: "Vice President",
+    team: "Officer",
+    photoPath: "zed.png",
+    description:
+      "Responsible for communication between LSU, board, and members. This includes maintenance of newsletter and calendar. True president.",
+  },
+  {
+    name: "Bennett Marceaux",
+    role: "Invincible Under the Sun (Senior Advisor)",
     team: "Officer",
     photoPath: "bennett.jpg",
     description:
       "Responsible for communication between LSU, board, and members. This includes maintenance of newsletter and calendar. True president.",
   },
-
   {
     name: "Carter Hendricks",
-    role: "Web-Master",
+    role: "Digital Infrastructure Lead and The Grand Regent of Destruction and Order",
     team: "Officer",
     photoPath: "cartergood.png",
     description:
@@ -62,29 +69,37 @@ const officers = [
       "Responsible for managing the club's social media accounts and creating engaging content.",
   },
   {
-    name: "Adam Zumwalt",
-    role: "Ambassador",
-    team: "Ambassadors",
-    photoPath: "zed.png",
-    description:
-      "Ambassador for the club, responsible for representing the club at events and promoting the club to potential members.",
-  },
-  {
     name: "Cole Cadarette",
-    role: "Ambassador",
+    role: "Ambassador on Hiatus",
     team: "Ambassadors",
     photoPath: "cole.jpg",
     description:
       "Ambassador for the club, responsible for representing the club at events and promoting the club to potential members.",
   },
   {
-    name: "Ronald Gibson, III",
-    role: "Senior Advisor",
-    team: "just a guy",
-    photoPath: "ronald.png",
+    name: "Hunter Scarborough",
+    role: "Ambassador",
+    team: "Ambassadors",
+    photoPath: "hunter.jpg",
     description:
-      "Secret leader of LSU's secret Cybersecurity cult and facilitator of communications between SSL and outside parties.",
+      "Ambassador for the club, responsible for representing the club at events and promoting the club to potential members.",
   },
+  {
+    name: "brianna McCleary",
+    role: "Ambassador",
+    team: "Ambassadors",
+    photoPath: "brianna.jpg",
+    description:
+      "Ambassador for the club, responsible for representing the club at events and promoting the club to potential members.",
+  },
+  // {
+  //   name: "Ronald Gibson, III",
+  //   role: "Senior Advisor",
+  //   team: "just a guy",
+  //   photoPath: "ronald.png",
+  //   description:
+  //     "Secret leader of LSU's secret Cybersecurity cult and facilitator of communications between SSL and outside parties.",
+  // },
 ];
 
 export default async function AboutPage() {
