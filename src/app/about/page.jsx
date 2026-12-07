@@ -97,22 +97,7 @@ export default async function AboutPage() {
           title="Our Officers"
           description=""
         />
-        <div className="lab-actions">
-          <ActionLink href="#officers">Meet the officers ↓</ActionLink>
-        </div>
       </Reveal>
-      <div className="lab-stat-grid">
-        {[
-          ["Founded", "2017"],
-          ["Focus", "Hands-on labs"],
-          ["Meetings", "Fridays"],
-        ].map(([label, value]) => (
-          <Panel key={label}>
-            <p className="lab-eyebrow">{label}</p>
-            <strong>{value}</strong>
-          </Panel>
-        ))}
-      </div>
       <section id="officers">
         <div className="lab-section-title">
           <div>
