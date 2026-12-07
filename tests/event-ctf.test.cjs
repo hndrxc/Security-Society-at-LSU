@@ -357,9 +357,9 @@ test("homepage omits the featured card when no upcoming events remain", async ()
   assert.match(html, /Hello member!/);
 });
 
-test("homepage CTF action links to the directory when no Discord invite is configured", async () => {
+test("homepage hero has no Join Discord or View CTFs buttons", async () => {
   const html = await render("src/app/page.jsx", database().client);
-  assert.match(html, /<a[^>]*href="\/ctf"[^>]*>View CTFs<\/a>/);
+  assert.doesNotMatch(html, /View CTFs/);
   assert.doesNotMatch(html, /Join Discord/);
 });
 

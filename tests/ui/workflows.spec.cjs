@@ -402,13 +402,10 @@ test("featured event, CTF directory and content without JavaScript", async ({
   );
   await expect(
     staticPage.getByRole("link", { name: "Join Discord", exact: true }),
-  ).toHaveAttribute("href", "https://discord.gg/fixture");
-  await expect(
-    staticPage.getByRole("link", { name: "Join Discord", exact: true }),
-  ).toHaveAttribute("target", "_blank");
+  ).toHaveCount(0);
   await expect(
     staticPage.getByRole("link", { name: "View CTFs", exact: true }),
-  ).toHaveAttribute("href", "/ctf");
+  ).toHaveCount(0);
   await expect(
     staticPage.getByRole("heading", { name: /Inside the attack/ }),
   ).toBeVisible();

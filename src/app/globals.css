@@ -1172,9 +1172,6 @@ h2 {
   font: 500 14px/20px var(--font-plex-mono), ui-monospace, monospace;
   color: var(--accent);
 }
-.lab-hero .lab-actions {
-  margin-top: 24px;
-}
 
 /* Tabbed prompt block */
 .lab-term {
@@ -1855,7 +1852,8 @@ h2 {
   }
 }
 
-/* A faint scanline that sweeps down the screen every few seconds. */
+/* A faint scanline that sweeps down the screen about every 45 seconds.
+   The sweep itself takes ~4s; the rest of the cycle it stays hidden. */
 .lab-scan {
   position: fixed;
   left: 0;
@@ -1871,7 +1869,7 @@ h2 {
     rgb(194 234 242 / 0.18) 99%,
     transparent
   );
-  animation: lab-scanline 9s cubic-bezier(0.5, 0, 0.5, 1) 1.2s infinite;
+  animation: lab-scanline 45s cubic-bezier(0.5, 0, 0.5, 1) 1.2s infinite;
   opacity: 0;
 }
 @keyframes lab-scanline {
@@ -1879,14 +1877,14 @@ h2 {
     transform: translateY(-120px);
     opacity: 0;
   }
-  8% {
+  1.6% {
     opacity: 1;
   }
-  45% {
+  9% {
     transform: translateY(100vh);
     opacity: 1;
   }
-  46%,
+  9.2%,
   100% {
     transform: translateY(100vh);
     opacity: 0;

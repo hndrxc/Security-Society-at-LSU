@@ -98,24 +98,6 @@ export default async function Home() {
           <div data-intro-layer="shell" data-intro-step="2">
             <TerminalTabs tabs={terminalTabs} />
           </div>
-          <div className="lab-actions" data-intro-layer="actions">
-            {discordInvite ? (
-              <>
-                <ActionLink
-                  href={discordInvite}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Join Discord <span aria-hidden="true">↗</span>
-                </ActionLink>
-                <ActionLink href="/ctf" variant="secondary">
-                  View CTFs
-                </ActionLink>
-              </>
-            ) : (
-              <ActionLink href="/ctf">View CTFs</ActionLink>
-            )}
-          </div>
         </div>
       </section>
       <ScrollHint targetId="meetings" />
