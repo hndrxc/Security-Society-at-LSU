@@ -43,9 +43,7 @@ function OfficerCard({ officer, index }) {
           )}
         </div>
         <div className="lab-officer-info">
-          <p className="lab-eyebrow">
-            {officer.team} / {String(index + 1).padStart(2, "0")}
-          </p>
+          <p className="lab-eyebrow">{officer.team}</p>
           <h3>{officer.name}</h3>
           <p className="text-amber-300 text-sm">{officer.role}</p>
           <p>{officer.description}</p>
