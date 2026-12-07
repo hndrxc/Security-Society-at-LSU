@@ -17,6 +17,7 @@ export default function ScrollHint({ targetId }) {
     <a
       href={`#${targetId}`}
       className="lab-scroll-hint"
+      data-intro-layer="footer"
       data-hidden={hidden || undefined}
       aria-label="Scroll to meeting details"
       tabIndex={hidden ? -1 : undefined}

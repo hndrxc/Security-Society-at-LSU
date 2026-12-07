@@ -2305,9 +2305,9 @@ h2 {
   }
 }
 @media (max-width: 760px) {
+  /* Bottom-left, so it stays clear of the moon's replay control. */
   .lab-scroll-hint {
-    left: auto;
-    right: 16px;
+    left: 16px;
     bottom: 16px;
     margin-left: 0;
   }

@@ -75,10 +75,13 @@ export default async function Home() {
     <PageShell user={user} profile={profile} currentPath="/">
       <section className="lab-hero">
         <div className="lab-hero-copy">
-          <p className="lab-eyebrow lab-eyebrow--workshop">
+          <p
+            className="lab-eyebrow lab-eyebrow--workshop"
+            data-intro-layer="headline"
+          >
             LSU&apos;s cybersecurity club since 2017
           </p>
-          <h1>
+          <h1 data-intro-layer="headline" data-intro-step="1">
             Stay curious.
             <br />
             <em>
@@ -87,16 +90,22 @@ export default async function Home() {
             .
             <span className="lab-caret" aria-hidden="true" />
           </h1>
-          <p className="lab-hero-sub">
+          <p className="lab-hero-sub" data-intro-layer="shell">
             We run hands-on workshops, compete in CTFs, and connect students
             with industry professionals.{" "}
             <strong>Every skill level, every major.</strong>
           </p>
-          <p className="lab-greeting">
+          <p
+            className="lab-greeting"
+            data-intro-layer="shell"
+            data-intro-step="1"
+          >
             Hello {displayName}! <span aria-hidden="true">~/welcome.sh</span>
           </p>
-          <TerminalTabs tabs={terminalTabs} />
-          <div className="lab-actions">
+          <div data-intro-layer="shell" data-intro-step="2">
+            <TerminalTabs tabs={terminalTabs} />
+          </div>
+          <div className="lab-actions" data-intro-layer="values">
             {discordInvite ? (
               <>
                 <ActionLink
@@ -114,7 +123,11 @@ export default async function Home() {
               <ActionLink href="/ctf">View CTFs</ActionLink>
             )}
           </div>
-          <div className="lab-tracks">
+          <div
+            className="lab-tracks"
+            data-intro-layer="values"
+            data-intro-step="1"
+          >
             <span className="lab-eyebrow">Our Values</span>
             <ul>
               {VALUES.map((t) => (
@@ -125,7 +138,12 @@ export default async function Home() {
         </div>
       </section>
       <ScrollHint targetId="meetings" />
-      <dl className="lab-meeting-strip" id="meetings">
+      <dl
+        className="lab-meeting-strip"
+        id="meetings"
+        data-intro-layer="footer"
+        data-intro-step="1"
+      >
         <div>
           <dt className="lab-eyebrow lab-eyebrow--meeting">Weekly meetings</dt>
           <dd>Fridays / 6:00–7:30 PM</dd>

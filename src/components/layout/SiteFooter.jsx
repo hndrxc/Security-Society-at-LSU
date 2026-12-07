@@ -2,7 +2,7 @@ import { Wordmark } from "@/components/brand/Logo";
 
 export default function SiteFooter() {
   return (
-    <footer className="lab-footer">
+    <footer className="lab-footer" data-intro-layer="footer">
       <Wordmark className="lab-footer-mark" />
       <div className="lab-footer-links">
         <a href="mailto:securitysocietylsu@protonmail.com">Email</a>

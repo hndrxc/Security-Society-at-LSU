@@ -2,6 +2,8 @@ import { IBM_Plex_Mono, Oxanium } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import RonProvider from "@/components/ron/RonProvider";
+import IntroGate from "@/components/intro/IntroGate";
+import { introBootstrap } from "@/components/intro/storage";
 
 // Design card: IBM Plex Mono for headlines, Oxanium for body copy, labels and controls.
 const plexMono = IBM_Plex_Mono({
@@ -27,7 +29,12 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* Marks a first visit to "/" as pending before first paint, so the
+            finished page never flashes before the intro. */}
+        <script dangerouslySetInnerHTML={{ __html: introBootstrap }} />
+      </head>
       <body
         className={`${plexMono.variable} ${oxanium.variable} antialiased`}
       >
@@ -39,6 +46,7 @@ export default function RootLayout({ children }) {
           Skip to main content
         </a>
         <RonProvider>{children}</RonProvider>
+        <IntroGate />
         <Analytics />
       </body>
     </html>

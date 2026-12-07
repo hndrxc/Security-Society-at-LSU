@@ -1,0 +1,582 @@
+/* ==========================================================================
+   FIRST-VISIT INTRO
+   <html> carries two attributes while the intro runs:
+     data-intro          pending | running | skipping | live
+     data-intro-reached  space-separated list of revealed layers
+   Every [data-intro-layer] node is hidden until its name is reached. With no
+   attribute the page renders normally, so no-JS visitors and every later
+   visit see the finished page.
+   ========================================================================== */
+
+.intro-shell,
+.intro-hitarea,
+.intro-controls {
+  display: none;
+}
+html[data-intro="pending"] :is(.intro-shell, .intro-hitarea),
+html[data-intro="running"] :is(.intro-shell, .intro-hitarea) {
+  display: block;
+}
+html[data-intro="pending"] .intro-controls,
+html[data-intro="running"] .intro-controls {
+  display: flex;
+}
+
+.intro-host {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  isolation: isolate;
+  pointer-events: none;
+}
+.intro-shell {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--ink);
+}
+html[data-intro="pending"],
+html[data-intro="running"] {
+  overflow: hidden;
+  background: var(--ink);
+}
+html[data-intro="pending"] .intro-shell,
+html[data-intro="running"] .intro-shell {
+  transition: opacity 200ms ease-out;
+}
+html[data-intro="running"][data-intro-reached~="ground"] .intro-shell {
+  opacity: 0;
+}
+
+/* Boot cursor: blinks dead centre until the terminal mounts. */
+html[data-intro="pending"] .intro-shell::before,
+html[data-intro="running"] .intro-shell::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12px;
+  height: 24px;
+  background: var(--terminal-green);
+  transform: translate(-50%, -50%);
+  animation: intro-blink 500ms steps(1) infinite;
+}
+html:has([data-intro-terminal]) .intro-shell::before,
+html[data-intro-reached~="ground"] .intro-shell::before {
+  display: none;
+}
+@keyframes intro-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.intro-hitarea {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+
+.intro-controls {
+  position: fixed;
+  z-index: 40;
+  top: max(16px, env(safe-area-inset-top));
+  right: max(16px, env(safe-area-inset-right));
+  align-items: center;
+  gap: 8px;
+  pointer-events: auto;
+}
+.intro-skip {
+  padding: 6px 16px;
+  border: 1px solid var(--line);
+  background: rgb(0 18 27 / 0.85);
+  color: var(--white);
+  font-family: var(--font-oxanium), sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+.intro-skip:hover {
+  border-color: var(--terminal-green);
+  color: var(--terminal-green);
+}
+.intro-skip:focus-visible {
+  outline: 2px solid var(--terminal-green);
+  outline-offset: 3px;
+}
+.intro-kbd {
+  padding: 2px 6px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 12px;
+}
+
+/* --------------------------------------------------------------------------
+   Layers
+   ------------------------------------------------------------------------ */
+html[data-intro="pending"] [data-intro-layer],
+html[data-intro="running"] [data-intro-layer] {
+  transition: opacity 200ms ease-out, transform 200ms ease-out;
+}
+html[data-intro="skipping"] [data-intro-layer] {
+  transition: opacity 120ms ease-out;
+}
+html[data-intro="pending"] [data-intro-layer],
+html[data-intro="running"]:not([data-intro-reached~="ground"]) [data-intro-layer="ground"],
+html[data-intro="running"]:not([data-intro-reached~="moon"]) [data-intro-layer="moon"],
+html[data-intro="running"]:not([data-intro-reached~="chrome"]) [data-intro-layer="chrome"],
+html[data-intro="running"]:not([data-intro-reached~="headline"]) [data-intro-layer="headline"],
+html[data-intro="running"]:not([data-intro-reached~="shell"]) [data-intro-layer="shell"],
+html[data-intro="running"]:not([data-intro-reached~="values"]) [data-intro-layer="values"],
+html[data-intro="running"]:not([data-intro-reached~="footer"]) [data-intro-layer="footer"] {
+  opacity: 0 !important;
+}
+
+/* Once a run has started on this page view, the page's own entrance
+   animations stay off so nothing replays when the intro hands back. */
+html[data-intro-played] :is(.lab-hero-copy > *, .lab-meeting-strip, .lab-header-inner, .lab-rail li, .lab-scroll-hint) {
+  animation: none;
+}
+
+@keyframes intro-item-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes intro-rail-in {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes intro-moonrise {
+  from {
+    opacity: 0;
+    transform: translateY(24vh);
+  }
+  to {
+    opacity: 0.75;
+    transform: none;
+  }
+}
+
+html[data-intro="running"][data-intro-reached~="moon"] .lab-horizon[data-intro-layer="moon"] {
+  animation: intro-moonrise 900ms var(--ease-out) both;
+}
+html[data-intro="running"][data-intro-reached~="moon"] .moon-replay[data-intro-layer="moon"] {
+  animation: intro-item-in 400ms var(--ease-out) 500ms both;
+}
+html[data-intro="running"][data-intro-reached~="chrome"] header[data-intro-layer="chrome"] {
+  animation: intro-item-in 350ms var(--ease-out) both;
+}
+html[data-intro="running"][data-intro-reached~="chrome"] nav[data-intro-layer="chrome"] li {
+  animation: intro-rail-in 300ms var(--ease-out) both;
+}
+html[data-intro="running"][data-intro-reached~="chrome"] nav[data-intro-layer="chrome"] li:nth-child(2) { animation-delay: 40ms; }
+html[data-intro="running"][data-intro-reached~="chrome"] nav[data-intro-layer="chrome"] li:nth-child(3) { animation-delay: 80ms; }
+html[data-intro="running"][data-intro-reached~="chrome"] nav[data-intro-layer="chrome"] li:nth-child(4) { animation-delay: 120ms; }
+html[data-intro="running"][data-intro-reached~="chrome"] nav[data-intro-layer="chrome"] li:nth-child(5) { animation-delay: 160ms; }
+html[data-intro="running"][data-intro-reached~="chrome"] nav[data-intro-layer="chrome"] li:nth-child(6) { animation-delay: 200ms; }
+html[data-intro="running"][data-intro-reached~="headline"] [data-intro-layer="headline"],
+html[data-intro="running"][data-intro-reached~="shell"] [data-intro-layer="shell"],
+html[data-intro="running"][data-intro-reached~="values"] [data-intro-layer="values"],
+html[data-intro="running"][data-intro-reached~="footer"] [data-intro-layer="footer"] {
+  animation: intro-item-in 350ms var(--ease-out) both;
+}
+html[data-intro="running"] [data-intro-layer][data-intro-step="1"] { animation-delay: 70ms; }
+html[data-intro="running"] [data-intro-layer][data-intro-step="2"] { animation-delay: 140ms; }
+html[data-intro="running"] [data-intro-layer][data-intro-step="3"] { animation-delay: 210ms; }
+
+/* --------------------------------------------------------------------------
+   Terminal
+   ------------------------------------------------------------------------ */
+.intro-term {
+  position: fixed;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--ink);
+  color: var(--white);
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
+  font-size: 14px;
+  line-height: 20px;
+  transition:
+    left 190ms var(--ease-out),
+    top 190ms var(--ease-out),
+    width 190ms var(--ease-out),
+    height 190ms var(--ease-out),
+    background-color 190ms var(--ease-out),
+    box-shadow 190ms var(--ease-out);
+}
+.intro-term.is-full {
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+}
+/* Desktop: a window docked top-right, above the moon's arc, so the hero
+   copy and the moonrise both stay in view while layers arrive. */
+.intro-term.is-docked {
+  left: calc(100vw - min(440px, 40vw) - 24px);
+  top: 64px;
+  width: min(440px, 40vw);
+  height: 40vh;
+  border: 1px solid var(--line);
+  background: rgb(0 18 27 / 0.94);
+  box-shadow:
+    0 0 0 1px rgb(100 255 143 / 0.12),
+    0 24px 60px rgb(0 0 0 / 0.55);
+}
+@media (max-width: 767.98px) {
+  .intro-term.is-docked {
+    left: 0;
+    top: calc(100vh - 42vh);
+    width: 100%;
+    height: 42vh;
+    border-width: 1px 0 0;
+  }
+}
+
+.intro-term-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-height: 0;
+  padding: 0 12px;
+  overflow: hidden;
+  opacity: 0;
+  border-bottom: 1px solid var(--line);
+  transition: max-height 140ms var(--ease-out), opacity 110ms ease-out;
+}
+.is-docked .intro-term-bar {
+  max-height: 32px;
+  padding-block: 8px;
+  opacity: 1;
+}
+.intro-term-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--line);
+}
+.intro-term-dot:first-child {
+  background: var(--coral);
+}
+.intro-term-title {
+  margin-left: 6px;
+  color: var(--muted);
+  font-family: var(--font-oxanium), sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.intro-term-screen {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  padding: 24px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.is-full .intro-term-screen {
+  justify-content: flex-end;
+  padding: 40px;
+  font-size: 16px;
+  line-height: 24px;
+}
+.is-docked .intro-term-screen {
+  padding: 12px;
+}
+.intro-term-prompt,
+.intro-term-out {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.intro-term-prompt {
+  font-weight: 700;
+}
+.intro-term-sigil {
+  color: var(--terminal-green);
+}
+.intro-term-out {
+  color: var(--muted);
+}
+.intro-term-out.is-ok {
+  color: var(--terminal-green);
+}
+.intro-term-out.is-error {
+  color: var(--coral);
+}
+.intro-term-cursor {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.1em;
+  margin-left: 0.1em;
+  vertical-align: text-bottom;
+  background: var(--terminal-green);
+  animation: intro-blink 0.55s steps(1) infinite;
+}
+
+/* --------------------------------------------------------------------------
+   Welcome
+   ------------------------------------------------------------------------ */
+.intro-welcome {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  pointer-events: none;
+}
+.intro-welcome-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--ink);
+  transition: opacity 380ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+.intro-welcome-scrim.is-clear {
+  opacity: 0;
+}
+.intro-hello {
+  grid-area: 1 / 1;
+  color: var(--white);
+  font-family: var(--font-plex-mono), monospace;
+  font-size: clamp(20px, 3.4vw, 32px);
+  animation: intro-line-in 110ms cubic-bezier(0.25, 0.7, 0.35, 1) both;
+}
+.intro-hello-exit {
+  animation: intro-line-out 110ms ease-out both;
+}
+@keyframes intro-line-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.35em);
+    filter: blur(2px);
+  }
+}
+@keyframes intro-line-out {
+  to {
+    opacity: 0;
+    transform: translateY(-0.35em);
+    filter: blur(2px);
+  }
+}
+.intro-settle-wrap {
+  grid-area: 1 / 1;
+  transition: opacity 200ms ease-out 90ms;
+}
+.intro-settle-wrap.is-fading {
+  opacity: 0;
+}
+.intro-settle {
+  color: var(--terminal-green);
+  font-family: var(--font-plex-mono), monospace;
+  font-size: clamp(48px, 12vw, 128px);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  animation: intro-settle-in 310ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes intro-settle-in {
+  from {
+    opacity: 0;
+    letter-spacing: 0.2em;
+    transform: scale(0.96);
+    filter: blur(3px);
+  }
+}
+
+/* >SSL mark: strokes draw in order, then the fills land. */
+.intro-mark {
+  grid-area: 1 / 1;
+  width: clamp(220px, 46vw, 440px);
+  height: auto;
+  overflow: visible;
+}
+.intro-mark-path {
+  stroke: var(--terminal-green);
+  stroke-width: 6;
+  stroke-linejoin: miter;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  fill: var(--terminal-green);
+  fill-opacity: 0;
+}
+.intro-mark-path.is-white {
+  stroke: var(--white);
+  fill: var(--white);
+}
+.is-drawing .intro-mark-path {
+  animation:
+    intro-draw 420ms cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms) both,
+    intro-fill 260ms ease-out calc(var(--d, 0ms) + 420ms) both;
+}
+.is-drawn .intro-mark-path {
+  stroke-dashoffset: 0;
+  fill-opacity: 1;
+}
+@keyframes intro-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes intro-fill {
+  to {
+    fill-opacity: 1;
+  }
+}
+
+/* Split along the S/S seam: >S goes one way, SL the other. Vertical on
+   narrow screens. */
+.intro-mark-part {
+  transition:
+    transform 360ms cubic-bezier(0.32, 0.72, 0, 1),
+    opacity 160ms ease-out 220ms;
+}
+.intro-mark-part.is-split-a {
+  transform: translateY(-48vh);
+  opacity: 0;
+}
+.intro-mark-part.is-split-b {
+  transform: translateY(48vh);
+  opacity: 0;
+}
+@media (min-width: 768px) {
+  .intro-mark-part.is-split-a {
+    transform: translateX(-58vw);
+  }
+  .intro-mark-part.is-split-b {
+    transform: translateX(58vw);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Moon replay: sits inside the horizon circle, in the bottom-right corner.
+   ------------------------------------------------------------------------ */
+.moon-replay {
+  position: fixed;
+  z-index: 30;
+  right: max(24px, env(safe-area-inset-right));
+  bottom: max(24px, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--terminal-green);
+  cursor: pointer;
+}
+.moon-replay-orb {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle closest-side,
+    rgb(100 255 143 / 0.16),
+    rgb(100 255 143 / 0.04) 70%,
+    transparent
+  );
+  transition: transform 0.25s var(--ease-out), background 0.25s;
+}
+.moon-replay-orb::before {
+  /* A dithered ring, in the same 4px dot screen as the horizon. */
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle closest-side,
+    transparent 0 78%,
+    var(--terminal-green) 82%,
+    rgb(100 255 143 / 0.4) 90%,
+    transparent 100%
+  );
+  -webkit-mask-image: radial-gradient(circle, #000 1px, transparent 1.35px);
+  mask-image: radial-gradient(circle, #000 1px, transparent 1.35px);
+  -webkit-mask-size: 3px 3px;
+  mask-size: 3px 3px;
+}
+.moon-replay svg {
+  position: relative;
+  filter: drop-shadow(0 0 6px rgb(100 255 143 / 0.6));
+  transition: transform 0.5s var(--ease-out);
+}
+.moon-replay-label {
+  color: var(--muted);
+  font-family: var(--font-oxanium), sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateX(6px);
+  transition: opacity 0.2s, transform 0.2s var(--ease-out), color 0.2s;
+}
+.moon-replay:hover .moon-replay-label,
+.moon-replay:focus-visible .moon-replay-label {
+  opacity: 1;
+  transform: none;
+  color: var(--terminal-green);
+}
+.moon-replay:hover .moon-replay-orb,
+.moon-replay:focus-visible .moon-replay-orb {
+  transform: scale(1.08);
+  background: radial-gradient(
+    circle closest-side,
+    rgb(100 255 143 / 0.3),
+    rgb(100 255 143 / 0.08) 70%,
+    transparent
+  );
+}
+.moon-replay:hover svg,
+.moon-replay:focus-visible svg {
+  transform: rotate(-300deg);
+}
+.moon-replay:focus-visible {
+  outline: none;
+}
+.moon-replay:focus-visible .moon-replay-orb {
+  outline: 2px solid var(--terminal-green);
+  outline-offset: 3px;
+}
+/* The whole moon wakes up while its control is hovered. */
+html .lab-page:has(.moon-replay:is(:hover, :focus-visible)) .lab-horizon {
+  opacity: 1;
+  filter: brightness(1.35);
+  transition: opacity 0.3s, filter 0.3s;
+}
+/* One pulse after an intro finishes on its own. */
+html[data-intro="live"] .moon-replay-orb {
+  animation: moon-pulse 700ms ease-out;
+}
+@keyframes moon-pulse {
+  50% {
+    transform: scale(1.18);
+    box-shadow: 0 0 24px rgb(100 255 143 / 0.5);
+  }
+}

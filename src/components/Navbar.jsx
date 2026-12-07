@@ -20,7 +20,7 @@ export default function Navbar({ user, profile, currentPath = "/" }) {
   };
   return (
     <>
-      <header className="lab-header">
+      <header className="lab-header" data-intro-layer="chrome">
         <div className="lab-header-inner">
           <Link
             href="/"
@@ -60,7 +60,11 @@ export default function Navbar({ user, profile, currentPath = "/" }) {
           </div>
         </div>
       </header>
-      <nav className="lab-rail" aria-label="Main navigation">
+      <nav
+        className="lab-rail"
+        aria-label="Main navigation"
+        data-intro-layer="chrome"
+      >
         <ol>
           {links.map(({ href, label, icon }, index) => (
             <li key={href}>
