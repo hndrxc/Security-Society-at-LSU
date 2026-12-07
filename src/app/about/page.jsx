@@ -1,5 +1,5 @@
 import PageShell from "@/components/layout/PageShell";
-import { ActionLink, PageHeading, Panel } from "@/components/ui/primitives";
+import { ActionLink, PageHeading } from "@/components/ui/primitives";
 import Reveal from "@/components/ui/Reveal";
 import OfficerGrid from "@/components/about/OfficerGrid";
 import { getAuthData } from "../../../utils/auth/getAuthData";
@@ -7,28 +7,30 @@ import { getAuthData } from "../../../utils/auth/getAuthData";
 const officers = [
   {
     name: "Peyton 'Tai' Tran",
-    role: "President",
+    role: "God Emperor (President)",
     team: "Officer",
     photoPath: "tai.png",
     description:
       "Responsible for role and task delegation as well as overall management of club. Any uncertainty, ask me",
+    link: "https://www.linkedin.com/in/peyton-tran",
   },
   {
-    name: "Bennett Marceaux",
+    name: "Adam Zumwalt",
     role: "Vice President",
     team: "Officer",
-    photoPath: "bennett.jpg",
+    photoPath: "zed.png",
     description:
       "Responsible for communication between LSU, board, and members. This includes maintenance of newsletter and calendar. True president.",
+    link: "https://www.linkedin.com/in/adam-zumwalt",
   },
-
   {
     name: "Carter Hendricks",
-    role: "Web-Master",
+    role: "Digital Infrastructure Lead and The Grand Regent of Destruction and Order",
     team: "Officer",
     photoPath: "cartergood.png",
     description:
       "Responsible for maintaining the club's website and ensuring that all information is up to date. Also assists with any technical issues that may arise. ",
+    link: "https://www.linkedin.com/in/carter-dell-hendricks",
   },
   {
     name: "Simeon Orji",
@@ -37,6 +39,7 @@ const officers = [
     photoPath: "CJ.png",
     description:
       "Responsible for assisting other members of the SSL board when they have tasks that require extra hands. I'm open to helping with any and all aspects of the club.",
+    link: "https://www.linkedin.com/in/simeon-or",
   },
   {
     name: "Benito Mendoza",
@@ -44,6 +47,7 @@ const officers = [
     team: "Officer",
     photoPath: "benito.png",
     description: "Responsible for SSL funds and fundraising",
+    link: "https://www.linkedin.com/in/benito-mendoza",
   },
   {
     name: "Taylor Graham",
@@ -52,6 +56,7 @@ const officers = [
     photoPath: "taylor.jpg",
     description:
       "Works heavily with other officers to ensure all the communications being done are benefiting some part of the club. Outside parties can include companies for talks/sponsorships, potential speakers, and more.",
+    link: "https://www.linkedin.com/in/taylor-alex-graham",
   },
   {
     name: "Alyvia Whitney",
@@ -60,73 +65,92 @@ const officers = [
     photoPath: "liv.png",
     description:
       "Responsible for managing the club's social media accounts and creating engaging content.",
+    link: "https://www.linkedin.com/in/alyvia-whitney-72a8a5380",
   },
   {
-    name: "Adam Zumwalt",
+    name: "Hunter Scarborough",
     role: "Ambassador",
     team: "Ambassadors",
-    photoPath: "zed.png",
+    photoPath: "hunter.jpg",
     description:
       "Ambassador for the club, responsible for representing the club at events and promoting the club to potential members.",
+    link: "https://www.linkedin.com/in/hunter-scarborough-0a157b402",
+  },
+  {
+    name: "brianna McCleary",
+    role: "Ambassador",
+    team: "Ambassadors",
+    photoPath: "brianna.jpg",
+    description:
+      "Ambassador for the club, responsible for representing the club at events and promoting the club to potential members.",
+    link: "https://www.linkedin.com/in/brianna-mccleary-a0b0a72b1",
   },
   {
     name: "Cole Cadarette",
-    role: "Ambassador",
+    role: "Ambassador on Hiatus",
     team: "Ambassadors",
     photoPath: "cole.jpg",
     description:
       "Ambassador for the club, responsible for representing the club at events and promoting the club to potential members.",
+    link: "https://www.linkedin.com/in/cole-cadarette-195957429",
   },
   {
-    name: "Ronald Gibson, III",
-    role: "Senior Advisor",
-    team: "just a guy",
-    photoPath: "ronald.png",
+    name: "Bennett Marceaux",
+    role: "Invincible Under the Sun (Senior Advisor)",
+    team: "Officer",
+    photoPath: "bennett.jpg",
     description:
-      "Secret leader of LSU's secret Cybersecurity cult and facilitator of communications between SSL and outside parties.",
+      "We go gym preworkout zyzz creatine monohydrate ",
+    link: "https://www.linkedin.com/in/bmarceaux",
   },
+  // {
+  //   name: "Ronald Gibson, III",
+  //   role: "Senior Advisor",
+  //   team: "just a guy",
+  //   photoPath: "ronald.png",
+  //   description:
+  //     "Secret leader of LSU's secret Cybersecurity cult and facilitator of communications between SSL and outside parties.",
+  // },
 ];
+
+const TEAM_LABELS = { Officer: "Officers" };
 
 export default async function AboutPage() {
   const { user, profile } = await getAuthData();
+  const teams = [...new Set(officers.map((officer) => officer.team))].map(
+    (team) => ({
+      team,
+      label: TEAM_LABELS[team] ?? team,
+      members: officers.filter((officer) => officer.team === team),
+    }),
+  );
 
   return (
     <PageShell user={user} profile={profile} currentPath="/about">
       <Reveal className="lab-about-hero">
-        <PageHeading
-          title="We teach, compete, and secure together."
-          description="The Security Society at LSU empowers students to build defensive and offensive skills through labs, competitions, and mentorship. We welcome every background, from first-timers curious about cyber to veterans looking to lead red and blue team operations."
-        />
-        <div className="lab-actions">
-          <ActionLink href="#officers">Meet the officers ↓</ActionLink>
-        </div>
-      </Reveal>
-      <div className="lab-stat-grid">
-        {[
-          ["Founded", "2017"],
-          ["Focus", "Hands-on labs"],
-          ["Meetings", "Fridays"],
-        ].map(([label, value]) => (
-          <Panel key={label}>
-            <p className="lab-eyebrow">{label}</p>
-            <strong>{value}</strong>
-          </Panel>
-        ))}
-      </div>
-      <section id="officers">
-        <div className="lab-section-title">
-          <div>
-            <h2>Meet the Officers</h2>
-          </div>
+        <PageHeading title="Meet our officers">
           <ActionLink
             href="mailto:securitysocietylsu@protonmail.com"
             variant="secondary"
           >
             Contact us ↗
           </ActionLink>
-        </div>
-        <OfficerGrid officers={officers} />
-      </section>
+        </PageHeading>
+      </Reveal>
+      {teams.map(({ team, label, members }) => {
+        const headingId = `team-${team.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+        return (
+          <section key={team} className="lab-team" aria-labelledby={headingId}>
+            <header className="lab-team-head">
+              <h2 id={headingId}>{label}</h2>
+              <span className="lab-team-count" aria-hidden="true">
+                {String(members.length).padStart(2, "0")}
+              </span>
+            </header>
+            <OfficerGrid officers={members} />
+          </section>
+        );
+      })}
     </PageShell>
   );
 }

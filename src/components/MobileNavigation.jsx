@@ -23,7 +23,7 @@ export default function MobileNavigation({ links, currentPath }) {
       <button
         ref={triggerRef}
         type="button"
-        className="lab-button lab-button--secondary lab-menu-trigger"
+        className="lab-toplink lab-menu-trigger"
         aria-label="Open navigation"
         aria-haspopup="dialog"
         aria-expanded={open}

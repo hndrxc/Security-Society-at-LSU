@@ -175,7 +175,7 @@ NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your-publishable-key
 Required for password-reset redirects:
 
 ```env
-NEXT_PUBLIC_SITE_URL=http://localhost:3000
+NEXT_PUBLIC_SITE_URL=http://localhost:3002
 ```
 
 Optional integrations:
@@ -228,7 +228,7 @@ To grant admin access, set `profiles.is_admin` to `true` for the appropriate use
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open [http://localhost:3002](http://localhost:3002).
 
 ## Available Commands
 
@@ -245,7 +245,7 @@ Open [http://localhost:3000](http://localhost:3000).
 docker compose up --build
 ```
 
-The Compose configuration mounts the repository into the Node 22 container and exposes the application on port 3000.
+The Compose configuration mounts the repository into the Node 22 container and exposes the application on port 3002.
 
 ## Deployment
 

@@ -2,13 +2,28 @@
 import { useEffect, useMemo, useState } from "react";
 import { createClient } from "../../utils/supabase/client";
 
-export function useStorageImage({ bucket, path, expiresIn = 3600 } = {}) {
+// Resolves a Supabase Storage object to a URL.
+// For a public bucket pass `signed: false`: the public URL is built locally,
+// with no request, so anonymous visitors don't hit the sign endpoint (which
+// answers 400 when they lack read access through RLS).
+export function useStorageImage({
+  bucket,
+  path,
+  expiresIn = 3600,
+  signed = true,
+} = {}) {
   const supabase = useMemo(() => createClient(), []);
   const [revision, setRevision] = useState(0);
   const key = `${bucket}/${path}/${expiresIn}/${revision}`;
   const [result, setResult] = useState(null);
+
+  const publicUrl = useMemo(() => {
+    if (signed || !bucket || !path) return null;
+    return supabase.storage.from(bucket).getPublicUrl(path).data?.publicUrl || null;
+  }, [signed, bucket, path, supabase]);
+
   useEffect(() => {
-    if (!bucket || !path) return;
+    if (!signed || !bucket || !path) return;
     let cancelled = false;
     async function fetchUrl() {
       try {
@@ -28,7 +43,11 @@ export function useStorageImage({ bucket, path, expiresIn = 3600 } = {}) {
     return () => {
       cancelled = true;
     };
-  }, [bucket, path, expiresIn, revision, key, supabase]);
+  }, [signed, bucket, path, expiresIn, revision, key, supabase]);
+
+  if (!signed) {
+    return { url: publicUrl, loading: false, error: null, refresh: () => {} };
+  }
   const current = result?.key === key ? result : null;
   return {
     url: current?.url || null,

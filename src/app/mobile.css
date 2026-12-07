@@ -1,0 +1,75 @@
+/* ==========================================================================
+   Mobile polish. Every rule sits inside a max-width query, so desktop
+   (900px and up) renders exactly as globals.css says.
+   ========================================================================== */
+
+@media (max-width: 899px) {
+  /* Menu sheet: keep "Close ×" on one line next to the title. */
+  .lab-menu-top .lab-eyebrow {
+    min-width: 0;
+  }
+  .lab-menu-top .lab-toplink {
+    flex-shrink: 0;
+    white-space: nowrap;
+    border-color: var(--line);
+  }
+
+  /* Featured event: the action button never wraps to two lines. */
+  .lab-featured > div {
+    min-width: 0;
+  }
+  .lab-featured .lab-button {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  /* While the intro runs, the Skip button sits where the Menu button is.
+     The menu can't be used until the intro ends, so hide it until then. */
+  html:is([data-intro="pending"], [data-intro="running"]) .lab-menu-trigger {
+    visibility: hidden;
+  }
+}
+
+@media (max-width: 767.98px) {
+  /* Touch screens have no Esc key. */
+  html .intro-controls .intro-kbd {
+    display: none;
+  }
+
+  /* Docked intro terminal: size it to the visible viewport, so the browser
+     toolbar doesn't cover its last lines, and make it opaque so the page
+     doesn't show through the text. */
+  html .intro-term.is-docked {
+    top: 58vh;
+    top: 58dvh;
+    height: 42vh;
+    height: 42dvh;
+    background: var(--ink);
+  }
+}
+
+@media (max-width: 760px) {
+  /* Tap targets: 44px tall without changing the layout. */
+  .lab-term-tabs [role="tab"] {
+    padding-block: 12px;
+  }
+  .lab-breadcrumbs ol {
+    row-gap: 4px;
+  }
+  .lab-breadcrumbs a,
+  .lab-footer-links a {
+    display: inline-block;
+    padding-block: 12px;
+    margin-block: -12px;
+  }
+  .lab-footer-links {
+    row-gap: 12px;
+  }
+}
+
+@media (max-width: 460px) {
+  /* Full-width action on the featured event card. */
+  .lab-featured .lab-button {
+    align-self: stretch;
+  }
+}

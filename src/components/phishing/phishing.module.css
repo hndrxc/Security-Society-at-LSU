@@ -686,7 +686,7 @@
   }
 
   .heroTitle {
-    font-size: clamp(3rem, 15vw, 5rem);
+    font-size: clamp(2.5rem, 13vw, 5rem);
   }
 
   .heroDescription {
@@ -788,13 +788,4 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .page *,
-  .page *::before,
-  .page *::after {
-    scroll-behavior: auto !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
+

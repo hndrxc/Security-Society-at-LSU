@@ -154,6 +154,7 @@ function database({
             if (op === "eq") return String(actual) === value;
             if (op === "lte") return Date.parse(actual) <= Date.parse(value);
             if (op === "gte") return Date.parse(actual) >= Date.parse(value);
+            if (op === "lt") return Date.parse(actual) < Date.parse(value);
             if (op === "in")
               return value.slice(1, -1).split(",").includes(String(actual));
             throw Error(`Unexpected filter: ${filter}`);
@@ -356,9 +357,9 @@ test("homepage omits the featured card when no upcoming events remain", async ()
   assert.match(html, /Hello member!/);
 });
 
-test("homepage CTF action links to the directory when no Discord invite is configured", async () => {
+test("homepage hero has no Join Discord or View CTFs buttons", async () => {
   const html = await render("src/app/page.jsx", database().client);
-  assert.match(html, /<a[^>]*href="\/ctf"[^>]*>View CTFs<\/a>/);
+  assert.doesNotMatch(html, /View CTFs/);
   assert.doesNotMatch(html, /Join Discord/);
 });
 
@@ -380,6 +381,40 @@ test("event listing links visible attached CTFs and stays a club-events page", a
     database({ competitions: [{ ...competition, is_active: false }] }).client,
   );
   assert.doesNotMatch(hidden, /View CTF:/);
+});
+
+test("events page lists visible past events in a collapsed section and keeps hidden ones out", async () => {
+  const pastVisible = {
+    ...event,
+    id: "event-past",
+    title: "Past workshop",
+    starts_at: "2026-08-01T23:00:00Z",
+    ends_at: "2026-08-02T01:00:00Z",
+    ctf_competition_id: null,
+  };
+  const pastHidden = {
+    ...pastVisible,
+    id: "event-hidden",
+    title: "Secret planning",
+    is_visible: false,
+  };
+  const html = await render(
+    "src/app/events/page.jsx",
+    database({ events: [event, pastVisible, pastHidden] }).client,
+  );
+  assert.match(html, /<details class="lab-past">/);
+  assert.match(html, /See past events/);
+  assert.match(html, /Past workshop/);
+  assert.doesNotMatch(html, /Secret planning/);
+  // The running event stays in the upcoming list, not the past section.
+  const past = html.slice(html.indexOf('<details class="lab-past">'));
+  assert.doesNotMatch(past, /Live workshop/);
+
+  const none = await render(
+    "src/app/events/page.jsx",
+    database({ events: [event] }).client,
+  );
+  assert.doesNotMatch(none, /See past events/);
 });
 
 test("event listing shows an empty state without a competition directory", async () => {

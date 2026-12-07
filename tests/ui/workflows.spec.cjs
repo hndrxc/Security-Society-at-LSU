@@ -309,7 +309,7 @@ test("empty, failed, upcoming, ended, missing images and narrow layouts", async 
     ),
   ).toBe(true);
 });
-test("reduced motion, skip link, and no hydration errors on public pages", async ({
+test("skip link and no hydration errors on public pages, with reduced motion emulated", async ({
   page,
 }) => {
   const errors = [];
@@ -321,11 +321,6 @@ test("reduced motion, skip link, and no hydration errors on public pages", async
     page.getByRole("link", { name: "Skip to main content" }),
   ).toBeFocused();
   await page.keyboard.press("Enter");
-  expect(
-    await page
-      .locator(".lab-orbit-sweep")
-      .evaluate((el) => getComputedStyle(el).animationName),
-  ).toBe("none");
   for (const path of [
     "/events",
     "/ctf",
@@ -407,13 +402,10 @@ test("featured event, CTF directory and content without JavaScript", async ({
   );
   await expect(
     staticPage.getByRole("link", { name: "Join Discord", exact: true }),
-  ).toHaveAttribute("href", "https://discord.gg/fixture");
-  await expect(
-    staticPage.getByRole("link", { name: "Join Discord", exact: true }),
-  ).toHaveAttribute("target", "_blank");
+  ).toHaveCount(0);
   await expect(
     staticPage.getByRole("link", { name: "View CTFs", exact: true }),
-  ).toHaveAttribute("href", "/ctf");
+  ).toHaveCount(0);
   await expect(
     staticPage.getByRole("heading", { name: /Inside the attack/ }),
   ).toBeVisible();
@@ -438,6 +430,40 @@ test("upcoming featured event links to all events", async ({
   await expect(
     promotion.getByRole("link", { name: /Open CTF/ }),
   ).toHaveCount(0);
+});
+
+test("autofill key events without a key don't throw", async ({ page }) => {
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.goto("/login");
+  await page.waitForLoadState("networkidle");
+  // Chrome autofill dispatches keydown/keyup that carry no key.
+  await page.evaluate(() => {
+    for (const type of ["keydown", "keyup"]) {
+      window.dispatchEvent(new Event(type));
+      document.body.dispatchEvent(new Event(type, { bubbles: true }));
+    }
+  });
+  await page.keyboard.press("Tab");
+  expect(errors).toEqual([]);
+});
+
+test("past events stay collapsed and exclude hidden events", async ({
+  page,
+  request,
+}) => {
+  await request.post(`${fixture}/__reset`, {
+    data: { scenario: "past-events" },
+  });
+  await page.goto("/events");
+  const timeline = page.locator(".lab-timeline");
+  await expect(timeline).toContainText("Inside the attack");
+  await expect(timeline).not.toContainText("Intro to Wireshark");
+  const past = page.locator("details.lab-past");
+  await expect(past.getByText("Intro to Wireshark")).toBeHidden();
+  await past.getByText("See past events").click();
+  await expect(past.getByText("Intro to Wireshark")).toBeVisible();
+  await expect(page.getByText("Officer planning session")).toHaveCount(0);
 });
 
 test("public pages fit desktop 1280×800 and mobile 375×812", async ({

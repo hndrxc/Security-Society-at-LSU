@@ -80,6 +80,31 @@ function reset(mode = "normal") {
     db.events = [];
     db.ctf_competitions = [];
   }
+  if (mode === "past-events") {
+    const day = 86400000;
+    const at = (offset) => new Date(Date.now() + offset).toISOString();
+    db.events.push(
+      {
+        id: "event-past-visible",
+        title: "Intro to Wireshark",
+        description: "Packet captures, filters and following a TCP stream.",
+        location: "PFT 1225",
+        timezone: "America/Chicago",
+        starts_at: at(-14 * day),
+        ends_at: at(-14 * day + 7200000),
+        is_visible: true,
+      },
+      {
+        id: "event-past-hidden",
+        title: "Officer planning session",
+        location: "PFT 1225",
+        timezone: "America/Chicago",
+        starts_at: at(-7 * day),
+        ends_at: at(-7 * day + 3600000),
+        is_visible: false,
+      },
+    );
+  }
   if (mode === "upcoming-event") {
     db.events[0].starts_at = end;
     db.events[0].ends_at = new Date(
@@ -128,6 +153,7 @@ function match(row, column, filter) {
     return value.slice(1, -1).split(",").includes(String(actual));
   if (op === "gte") return actual >= value;
   if (op === "lte") return actual <= value;
+  if (op === "lt") return actual < value;
   if (op === "is")
     return value === "null" ? actual == null : String(actual) === value;
   return true;
@@ -309,6 +335,14 @@ http
         ),
       }));
     for (const [column, filter] of url.searchParams) {
+      if (column === "or" && table === "events") {
+        // Upcoming-events filter: still running, or not yet started.
+        const now = Date.now();
+        rows = rows.filter((row) =>
+          Date.parse(row.ends_at ?? row.starts_at) >= now,
+        );
+        continue;
+      }
       if (["select", "order", "limit", "offset", "or"].includes(column))
         continue;
       rows = rows.filter((row) => match(row, column, filter));
