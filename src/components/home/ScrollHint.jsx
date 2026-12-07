@@ -20,6 +20,13 @@ export default function ScrollHint({ targetId }) {
       data-hidden={hidden || undefined}
       aria-label="Scroll to meeting details"
       tabIndex={hidden ? -1 : undefined}
+      onClick={(e) => {
+        const target = document.getElementById(targetId);
+        if (!target) return;
+        e.preventDefault();
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        history.replaceState(null, "", `#${targetId}`);
+      }}
     >
       <svg
         width="20"
