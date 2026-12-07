@@ -2,6 +2,7 @@ import PageShell from "@/components/layout/PageShell";
 import { ActionLink, Badge, Panel } from "@/components/ui/primitives";
 import Reveal from "@/components/ui/Reveal";
 import TerminalTabs from "@/components/home/TerminalTabs";
+import ScrambleText from "@/components/home/ScrambleText";
 import { createClient } from "../../utils/supabase/server";
 import { getAuthData } from "../../utils/auth/getAuthData";
 import { getLiveCtfEvent } from "../../utils/events/ctf";
@@ -79,7 +80,10 @@ export default async function Home() {
           <h1>
             Stay curious.
             <br />
-            <em>Stay secure</em>.
+            <em>
+              <ScrambleText text="Stay secure" />
+            </em>
+            .
             <span className="lab-caret" aria-hidden="true" />
           </h1>
           <p className="lab-hero-sub">

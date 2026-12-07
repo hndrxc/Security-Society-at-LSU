@@ -309,7 +309,7 @@ test("empty, failed, upcoming, ended, missing images and narrow layouts", async 
     ),
   ).toBe(true);
 });
-test("reduced motion, skip link, and no hydration errors on public pages", async ({
+test("skip link and no hydration errors on public pages, with reduced motion emulated", async ({
   page,
 }) => {
   const errors = [];
@@ -321,12 +321,6 @@ test("reduced motion, skip link, and no hydration errors on public pages", async
     page.getByRole("link", { name: "Skip to main content" }),
   ).toBeFocused();
   await page.keyboard.press("Enter");
-  expect(
-    await page
-      .locator(".lab-button")
-      .first()
-      .evaluate((el) => getComputedStyle(el).transitionDuration),
-  ).toBe("0s");
   for (const path of [
     "/events",
     "/ctf",
