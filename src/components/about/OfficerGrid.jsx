@@ -8,6 +8,8 @@ function OfficerCard({ officer, index }) {
   const { url, loading } = useStorageImage({
     bucket: OFFICER_BUCKET,
     path: officer.photoPath,
+    // The officers bucket is public; skip signing to avoid 400s for visitors.
+    signed: false,
   });
   const [failedUrl, setFailedUrl] = useState(null);
   const initials = officer.name
