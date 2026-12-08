@@ -47,7 +47,7 @@ const officers = [
     team: "Officer",
     photoPath: "ben_mog.jpg",
     description: "Responsible for SSL funds and fundraising",
-    link: "https://www.linkedin.com/in/benito-mendoza",
+    link: "https://www.linkedin.com/in/benito-alonso-mendoza",
   },
   {
     name: "Taylor Graham",
