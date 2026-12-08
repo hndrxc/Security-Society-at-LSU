@@ -45,7 +45,7 @@ const officers = [
     name: "Benito Mendoza",
     role: "Treasurer",
     team: "Officer",
-    photoPath: "benito.png",
+    photoPath: "ben_mog.jpg",
     description: "Responsible for SSL funds and fundraising",
     link: "https://www.linkedin.com/in/benito-mendoza",
   },
@@ -53,7 +53,7 @@ const officers = [
     name: "Taylor Graham",
     role: "Outreach Chair",
     team: "Officer",
-    photoPath: "taylor.jpg",
+    photoPath: "taylornew.jpg",
     description:
       "Works heavily with other officers to ensure all the communications being done are benefiting some part of the club. Outside parties can include companies for talks/sponsorships, potential speakers, and more.",
     link: "https://www.linkedin.com/in/taylor-alex-graham",
@@ -80,7 +80,7 @@ const officers = [
     name: "brianna McCleary",
     role: "Ambassador",
     team: "Ambassadors",
-    photoPath: "brianna.jpg",
+    photoPath: "briannanew.jpg",
     description:
       "Ambassador for the club, responsible for representing the club at events and promoting the club to potential members.",
     link: "https://www.linkedin.com/in/brianna-mccleary-a0b0a72b1",
